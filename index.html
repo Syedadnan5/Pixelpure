@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PixelPure - AI Photo Enhancer</title>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#0b0f1a;color:#fff;text-align:center;padding:20px}
+h1{font-size:32px}h1 span{color:#a78bfa}.card{background:#151a2b;border-radius:16px;padding:20px;max-width:520px;margin:16px auto}
+button{background:#7c3aed;color:#fff;border:0;padding:12px 20px;border-radius:10px;font-size:16px;width:100%;margin-top:10px;cursor:pointer}
+input[type=file]{width:100%}img{width:100%;border-radius:12px;margin-top:12px}
+.compare{position:relative;overflow:hidden;border-radius:12px;margin-top:12px}
+.compare img{margin:0;display:block}.after{position:absolute;inset:0;overflow:hidden;width:50%}
+.after img{width:520px;max-width:520px;filter:contrast(1.25) saturate(1.35) brightness(1.08)}
+input[type=range]{width:100%;margin-top:10px}
+</style>
+</head>
+<body>
+<h1>Pixel<span>Pure</span></h1>
+<p>AI Photo Enhancer - Upload, Enhance, Download</p>
+<div class="card">
+<div id="g_id_onload" data-client_id="256938159093-tq1tpgh28ogk4418om9q146jklhsttg6.apps.googleusercontent.com" data-callback="onLogin"></div>
+<div class="g_id_signin" data-type="standard" data-theme="filled_black"></div>
+<p id="user">Not logged in</p>
+</div>
+<div class="card">
+<h3>1. Upload Photo</h3>
+<input type="file" id="file" accept="image/*">
+<button onclick="upload()">Upload to Cloudinary</button>
+<p id="status"></p>
+</div>
+<div class="card" id="resultCard" style="display:none">
+<h3>2. Before / After</h3>
+<div class="compare"><img id="orig" src=""><div class="after"><img id="enh" src=""></div></div>
+<input type="range" min="0" max="100" value="50" oninput="slide(this.value)">
+<p>Move slider - Left is Original, Right is Enhanced</p>
+<button onclick="downloadImg()">Download Enhanced Photo</button>
+</div>
+<script>
+let enhancedUrl="";
+function onLogin(r){document.getElementById('user').innerText="Login Successful";}
+async function upload(){
+let f=document.getElementById('file').files[0];
+if(!f){alert('Please select a photo first');return}
+document.getElementById('status').innerText="Uploading...";
+let fd=new FormData();fd.append('file',f);fd.append('upload_preset','pixelpure_unsigned');
+let res=await fetch('https://api.cloudinary.com/v1_1/qk80wnvp/image/upload',{method:'POST',body:fd});
+let data=await res.json();
+let base=data.secure_url;
+enhancedUrl=base.replace('/upload/','/upload/e_improve,e_sharpen:100,e_contrast:20,e_saturation:20/');
+document.getElementById('orig').src=base;
+document.getElementById('enh').src=enhancedUrl;
+document.getElementById('resultCard').style.display='block';
+document.getElementById('status').innerText="Done";
+}
+function slide(v){document.querySelector('.after').style.width=v+'%';}
+async function downloadImg(){
+let r=await fetch(enhancedUrl);let b=await r.blob();let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='pixelpure-enhanced.jpg';a.click();
+}
+</script>
+</body>
+</html>
