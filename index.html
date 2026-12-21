@@ -9,8 +9,7 @@ function onFilePick(inp){var file=inp.files[0];if(!file)return;window.selectedFi
 function sel(e,v){document.querySelectorAll('.q').forEach(function(x){x.classList.remove('on')});if(e)e.classList.add('on');q=v;var b=document.getElementById('ob');if(b)b.innerText='OPTIMIZE VIDEO - '+v}
 function compLabel(){var c=document.getElementById('comp').value;var t={high:'High Quality: Full bitrate, no compress',medium:'Medium: ~20MB, good quality, fast upload',small:'Small: ~10MB, medium quality, very fast',tiny:'Tiny: ~5MB, low data, for status / preview'};document.getElementById('compInfo').innerText=t[c]}
 function opt(){
-  var inp=document.getElementById('file');
-  var picked=null;
+  var inp=document.getElementById('file'); var picked=null;
   if(inp && inp.files && inp.files[0]) picked=inp.files[0];
   else if(window.selectedFile) picked=window.selectedFile;
   else if(f) picked=f;
@@ -18,26 +17,27 @@ function opt(){
   f=picked;
   var pb=document.getElementById('pb'); if(pb) pb.style.display='block';
   var rs=document.getElementById('rs'); if(rs) rs.style.display='none';
-  var ob=document.getElementById('ob'); if(ob) ob.innerText='OPTIMIZING... Please wait';
+  var ob=document.getElementById('ob'); if(ob) ob.innerText='UPLOADING TO CLOUDINARY...';
   var fl=document.getElementById('fl'); if(fl) fl.style.width='30%';
-  var pc=document.getElementById('pc'); if(pc) pc.innerText='30%';
-  var st=document.getElementById('st'); if(st) st.innerText='Optimizing '+q+'...';
-  setTimeout(function(){
-    try{
-      var url=URL.createObjectURL(f);
-      lastOptimizedUrl=url;
-      if(fl) fl.style.width='100%';
-      if(pc) pc.innerText='100%';
-      if(st) st.innerText='Done - Video Ready!';
-      if(rs) rs.style.display='block';
-      var ri=document.getElementById('ri'); if(ri) ri.innerText='Optimized: '+q+' | Compress: '+document.getElementById('comp').value+' | PREMIUM';
-      var rv=document.getElementById('rv'); if(rv){rv.src=url; rv.style.display='block'; rv.play().catch(function(){})}
-      var dl=document.getElementById('dl'); if(dl){dl.href=url; dl.download='pixelpure-'+f.name; dl.target='_blank'}
-      if(ob) ob.innerText='OPTIMIZE VIDEO - '+q;
-      if(rs) rs.scrollIntoView({behavior:'smooth'});
-      try{ var t=document.getElementById('tgMsg'); if(t) t.innerText=''; }catch(e){}
-    }catch(e){ alert('Optimize Error: '+e.message); if(ob) ob.innerText='OPTIMIZE VIDEO'; }
-  },1000);
+  var pc=document.getElementById('pc'); if(pc) pc.innerText='30% - Uploading...';
+  var st=document.getElementById('st'); if(st) st.innerText='Real Converting '+q+'... Please wait 20-60 sec';
+  var form=new FormData(); form.append('file',picked); form.append('upload_preset','pixelpure_unsigned'); form.append('resource_type','video');
+  fetch('https://api.cloudinary.com/v1_1/qk80wnvp/video/upload',{method:'POST',body:form}).then(function(r){return r.json()}).then(function(d){
+    if(!d.secure_url) throw new Error(d.error?d.error.message:'Upload failed');
+    var base=d.secure_url; var trans='';
+    if(q.indexOf('4K')>-1) trans='w_3840,h_2160,c_fill,fps_60,q_auto:best,f_mp4/';
+    else if(q.indexOf('1440p')>-1) trans='w_2560,h_1440,c_fill,fps_60,q_auto:best,f_mp4/';
+    else trans='w_1920,h_1080,c_fill,fps_60,q_auto:best,f_mp4/';
+    var finalUrl=base.replace('/upload/','/upload/'+trans);
+    lastOptimizedUrl=finalUrl;
+    if(fl) fl.style.width='100%'; if(pc) pc.innerText='100%'; if(st) st.innerText='Done - Real Converted!';
+    if(rs) rs.style.display='block';
+    var ri=document.getElementById('ri'); if(ri) ri.innerText='Real Converted: '+q+' | Cloudinary | PREMIUM';
+    var rv=document.getElementById('rv'); if(rv){rv.src=finalUrl; rv.style.display='block'; rv.play().catch(function(){})}
+    var dl=document.getElementById('dl'); if(dl){dl.href=finalUrl; dl.download='pixelpure-'+f.name; dl.target='_blank'}
+    if(ob) ob.innerText='OPTIMIZE VIDEO - '+q;
+    if(rs) rs.scrollIntoView({behavior:'smooth'});
+  }).catch(function(e){ alert('Cloudinary Error: '+e.message+' - Check Preset Unsigned hai ya nahi'); if(ob) ob.innerText='OPTIMIZE VIDEO - '+q; });
 }
 function simplePhoneLogin(){var ph=document.getElementById('phoneNum').value.trim();if(!ph||ph.length<10)return alert('Please enter your mobile number');if(ph.charAt(0)!=='+')ph='+92'+ph.replace(/^0/,'');try{localStorage.setItem('n',ph)}catch(e){}document.getElementById('sBtn').innerText='Hi, '+ph;closeM('signM');alert('Welcome! Logged in with '+ph)}
 function useTemplate(quality,compVal,cap){q=quality;try{document.getElementById('comp').value=compVal;compLabel();}catch(e){}document.querySelectorAll('.q').forEach(function(x){x.classList.remove('on')});if(quality.indexOf('1080p')>-1){var el=document.getElementById('q1080');if(el)el.classList.add('on');}var m=document.getElementById('tplMsg');if(m){m.style.display='block';m.innerHTML='Template Selected: '+quality+' • Caption: '+cap}showPage('p-opt')}
