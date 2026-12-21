@@ -15,12 +15,6 @@ body{background:#0f0f1a;color:#fff;min-height:100vh;padding:15px}
 .logoTxt b{font-size:20px;letter-spacing:1px}
 .logoTxt small{color:#aaa;font-size:11px}
 .installBtn{background:#00D2FF;color:#000;border:none;padding:8px 14px;border-radius:20px;font-weight:800;cursor:pointer}
-.signRow{display:flex;justify-content:center;margin-bottom:14px}
-.signBtn{background:#fff;color:#000;border:none;padding:14px 50px;border-radius:50px;font-size:20px;font-weight:900;letter-spacing:1px;cursor:pointer;display:flex;align-items:center;gap:10px;box-shadow:0 5px 20px rgba(0,0,0,.4)}
-.dot{width:14px;height:14px;border-radius:50%;background:#ccc;display:inline-block}
-.dot.blink{background:#00FF00;box-shadow:0 0 12px #00FF00;animation:blink 0.7s infinite}
-.dot.done{background:#00FF00;box-shadow:0 0 8px #00FF00;animation:none}
-@keyframes blink{0%{opacity:1}50%{opacity:0.1}100%{opacity:1}}
 .card{background:#1a1a2e;border:1px solid #2a2a4a;border-radius:16px;padding:16px;margin-bottom:14px}
 .card h3{font-size:15px;margin-bottom:10px}
 .oneRow{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px}
@@ -47,11 +41,6 @@ video{width:100%;border-radius:12px;background:#000;max-height:320px;margin-top:
 <div class="top">
 <div class="logoBox"><div class="logo">P</div><div class="logoTxt"><b>PixelPure PRO</b><br><small>4K Video Enhancer • AI Powered</small></div></div>
 <button class="installBtn" id="installBtn" onclick="installApp()">⬇ Install</button>
-</div>
-
-<!-- SIGN IN BUTTON - GREEN LIGHT BLINKING WALA -->
-<div class="signRow">
-<button class="signBtn" id="signBtn" onclick="doSignIn()"><span id="signDot" class="dot"></span><span id="signTxt">SIGN IN</span></button>
 </div>
 
 <div class="card">
@@ -98,28 +87,8 @@ var selQ="1080p";
 var isPrem=false;
 var deferredPrompt=null;
 var videoFile=null;
-var signing=false;
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;});
 function installApp(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(function(r){deferredPrompt=null;});}else{alert("Browser menu (3 dots) > Add to Home Screen / Install App dabao");}}
-function doSignIn(){
-if(signing)return;
-if(document.getElementById("signTxt").innerText=="SIGNED IN")return;
-signing=true;
-var dot=document.getElementById("signDot");
-var txt=document.getElementById("signTxt");
-var btn=document.getElementById("signBtn");
-dot.className="dot blink";
-txt.innerText="SIGNING...";
-btn.style.opacity="0.9";
-setTimeout(function(){
-dot.className="dot done";
-txt.innerText="SIGNED IN";
-btn.style.background="#E8FFE8";
-signing=false;
-localStorage.setItem("pixelpure_signed","1");
-},2500);
-}
-if(localStorage.getItem("pixelpure_signed")=="1"){document.getElementById("signDot").className="dot done";document.getElementById("signTxt").innerText="SIGNED IN";document.getElementById("signBtn").style.background="#E8FFE8";}
 function isPremium(){return isPrem || localStorage.getItem("pixelpure_premium")=="1";}
 function buyPremium(){localStorage.setItem("pixelpure_premium","1");isPrem=true;alert("Premium Unlocked! Ab 4K / 8K use kar sakte ho");update();}
 function selectQ(m,btn){
