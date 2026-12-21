@@ -1,7 +1,7 @@
 {
   "name": "PixelPure PRO",
   "short_name": "PixelPure",
-  "start_url": "./index.html?v=150",
+  "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#000000",
   "theme_color": "#000000",
