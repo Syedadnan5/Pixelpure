@@ -1,22 +1,22 @@
 {
   "name": "PixelPure PRO",
   "short_name": "PixelPure",
-  "description": "Upload up to 8K 120FPS on TikTok - Premium Quality",
-  "start_url": "/Pixelpure/",
+  "start_url": "./index.html?v=150",
   "display": "standalone",
   "background_color": "#000000",
   "theme_color": "#000000",
-  "orientation": "portrait",
   "icons": [
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/727/727245.png",
-      "sizes": "192x192",
-      "type": "image/png"
+      "src": "logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
     },
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/727/727245.png",
-      "sizes": "512x512",
-      "type": "image/png"
+      "src": "logo.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
     }
   ]
 }
