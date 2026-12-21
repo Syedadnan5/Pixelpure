@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PixelPure PRO - 4K Video Enhancer</title>
+<title>PixelPure PRO - Dashboard</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#6C5CE7">
 <style>
@@ -11,21 +11,33 @@
 body{background:#0f0f1a;color:#fff;min-height:100vh;padding:15px}
 .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
 .logoBox{display:flex;align-items:center;gap:10px}
-.logo{width:48px;height:48px;background:linear-gradient(135deg,#6C5CE7,#00D2FF);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#fff;box-shadow:0 5px 20px rgba(108,92,231,.5)}
-.logoTxt b{font-size:20px;letter-spacing:1px}
+.logo{width:48px;height:48px;background:linear-gradient(135deg,#6C5CE7,#00D2FF);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#fff}
+.logoTxt b{font-size:20px}
 .logoTxt small{color:#aaa;font-size:11px}
 .installBtn{background:#00D2FF;color:#000;border:none;padding:8px 14px;border-radius:20px;font-weight:800;cursor:pointer}
+.signRow{display:flex;justify-content:center;margin-bottom:14px}
+.signBtn{background:#fff;color:#000;border:none;padding:14px 50px;border-radius:50px;font-size:20px;font-weight:900;cursor:pointer;display:flex;align-items:center;gap:10px}
+.dot{width:14px;height:14px;border-radius:50%;background:#ccc}
+.dot.blink{background:#00FF00;box-shadow:0 0 12px #00FF00;animation:blink .7s infinite}
+.dot.done{background:#00FF00;animation:none}
+@keyframes blink{0%{opacity:1}50%{opacity:.1}100%{opacity:1}}
 .card{background:#1a1a2e;border:1px solid #2a2a4a;border-radius:16px;padding:16px;margin-bottom:14px}
 .card h3{font-size:15px;margin-bottom:10px}
+.dashGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px}
+.dashBox{background:#1a1a2e;border:1px solid #2a2a4a;border-radius:14px;padding:14px;text-align:center}
+.dashBox b{font-size:22px;display:block}
+.dashBox small{color:#aaa;font-size:11px}
+.dashBox span{font-size:20px}
 .oneRow{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px}
-.oneRow button{background:#252545;border:2px solid #333;color:#fff;padding:10px 4px;border-radius:12px;cursor:pointer;font-weight:700;font-size:13px;line-height:1.3}
-.oneRow button small{font-weight:400;font-size:10px;color:#aaa}
-.oneRow button.on{border-color:#6C5CE7;background:#6C5CE7}
-.oneRow button.locked{opacity:.9}
+.twoRow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.oneRow button,.twoRow button{background:#252545;border:2px solid #333;color:#fff;padding:10px 4px;border-radius:12px;cursor:pointer;font-weight:700;font-size:13px;line-height:1.3}
+.oneRow button small,.twoRow button small{font-weight:400;font-size:10px;color:#aaa}
+.oneRow button.on,.twoRow button.on{border-color:#6C5CE7;background:#6C5CE7}
 .badge{background:#6C5CE7;color:#fff;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:700;display:inline-block;margin:10px 0}
 label{font-size:13px;color:#ccc;display:flex;justify-content:space-between;margin:12px 0 5px}
 input[type=range]{width:100%;accent-color:#6C5CE7}
 input[type=file]{display:none}
+select{width:100%;background:#252545;color:#fff;border:1px solid #333;padding:10px;border-radius:10px;margin-top:5px}
 .uploadBtn{display:block;text-align:center;background:#252545;border:2px dashed #6C5CE7;padding:25px;border-radius:14px;cursor:pointer;font-weight:700}
 video{width:100%;border-radius:12px;background:#000;max-height:320px;margin-top:10px}
 .optBtn{width:100%;background:linear-gradient(90deg,#6C5CE7,#00D2FF);border:none;padding:16px;border-radius:14px;color:#fff;font-size:16px;font-weight:900;cursor:pointer;margin-top:12px}
@@ -35,18 +47,37 @@ video{width:100%;border-radius:12px;background:#000;max-height:320px;margin-top:
 .progress{height:8px;background:#252545;border-radius:10px;overflow:hidden;margin-top:10px;display:none}
 .progress div{height:100%;background:linear-gradient(90deg,#6C5CE7,#00D2FF);width:0%}
 .center{text-align:center;color:#aaa;font-size:12px;margin-top:10px}
+.toggleRow{display:flex;justify-content:space-between;align-items:center;margin:10px 0;font-size:13px}
+.switch{width:44px;height:24px;background:#333;border-radius:20px;position:relative;cursor:pointer}
+.switch.on{background:#00D2FF}
+.switch:after{content:'';width:18px;height:18px;background:#fff;border-radius:50%;position:absolute;top:3px;left:3px;transition:.2s}
+.switch.on:after{left:23px}
+.histItem{display:flex;justify-content:space-between;align-items:center;background:#252545;padding:10px;border-radius:10px;margin-top:8px;font-size:13px}
+.histItem small{color:#aaa}
 </style>
 </head>
 <body>
 
 <div class="top">
 <div class="logoBox"><div class="logo">P</div><div class="logoTxt"><b>PixelPure PRO</b><br><small>4K Video Enhancer • AI Powered</small></div></div>
-<button class="installBtn" id="installBtn" onclick="installApp()">⬇ Install</button>
+<button class="installBtn" onclick="installApp()">⬇ Install</button>
+</div>
+
+<div class="signRow"><button class="signBtn" id="signBtn" onclick="doSignIn()"><span id="signDot" class="dot"></span><span id="signTxt">SIGN IN</span></button></div>
+
+<!-- DASHBOARD -->
+<div class="card"><h3>📊 Dashboard</h3>
+<div style="display:flex;justify-content:space-between;font-size:13px;color:#ccc"><span>Welcome Back! 👋</span><b id="dashPlan" style="color:#FFD700">FREE PLAN</b></div>
+</div>
+<div class="dashGrid">
+<div class="dashBox"><span>🎬</span><b id="statTotal">0</b><small>Total Videos</small></div>
+<div class="dashBox"><span>✨</span><b id="statDone">0</b><small>Enhanced</small></div>
+<div class="dashBox"><span>💾</span><b id="statSize">0 MB</b><small>Saved</small></div>
 </div>
 
 <div class="card">
 <h3>📤 Upload Video</h3>
-<label for="videoInput" class="uploadBtn">📁 Choose Video / Tap to Select<br><small style="font-weight:400">MP4, MOV, MKV - Max 500MB</small></label>
+<label for="videoInput" class="uploadBtn">📁 Choose Video / Tap to Select<br><small>MP4, MOV, MKV - Max 500MB</small></label>
 <input type="file" id="videoInput" accept="video/*" onchange="loadVideo(event)">
 <video id="preview" controls style="display:none"></video>
 <div class="selected">Selected: <b id="selText">HD 1080p 60FPS</b></div>
@@ -54,121 +85,123 @@ video{width:100%;border-radius:12px;background:#000;max-height:320px;margin-top:
 </div>
 
 <div class="card">
+<h3>⚙️ Engine - Select Engine</h3>
+<div class="twoRow">
+<button id="engOrig" class="on" onclick="selectEngine('orig',this)">Original Engine<br><small>FREE</small></button>
+<button id="engFfmpeg" onclick="selectEngine('ffmpeg',this)">FFmpeg Engine<br><small>High Quality</small></button>
+</div>
+<div class="center" id="engDesc">Original Engine: Fast, FREE, Simple Enhancement</div>
+</div>
+
+<div class="card">
 <h3>✨ Quality - Select Quality</h3>
 <div class="oneRow">
 <button id="btn1080" class="on" onclick="selectQ('1080p',this)">HD 1080p<br><small>60 FPS - FREE</small></button>
-<button id="btn4k" class="locked" onclick="selectQ('4k',this)">4K<br><small>60 FPS</small></button>
-<button id="btn4k120" class="locked" onclick="selectQ('4k120',this)">4K<br><small>120 FPS</small></button>
-<button id="btn8k" class="locked" onclick="selectQ('8k',this)">8K<br><small>120 FPS</small></button>
+<button id="btn4k" onclick="selectQ('4k',this)">4K<br><small>60 FPS</small></button>
+<button id="btn4k120" onclick="selectQ('4k120',this)">4K<br><small>120 FPS</small></button>
+<button id="btn8k" onclick="selectQ('8k',this)">8K<br><small>120 FPS</small></button>
 </div>
-
 <label><span>FPS - Frame Rate</span><b id="fpsLabel">60 FPS</b></label>
 <input type="range" id="fpsSlider" min="0" max="5" value="3" oninput="syncFPS()">
-
 <label><span>Bitrate</span><b id="brLabel">20 Mbps</b></label>
 <input type="range" id="brSlider" min="5" max="100" value="20" oninput="syncBR()">
-
-<label><span>Sharpness / Enhancement</span><b id="shLabel">80%</b></label>
+<label><span>Sharpness</span><b id="shLabel">80%</b></label>
 <input type="range" id="shSlider" min="0" max="100" value="80" oninput="document.getElementById('shLabel').innerText=this.value+'%'">
+<label><span>Brightness</span><b id="briLabel">50%</b></label>
+<input type="range" id="briSlider" min="0" max="100" value="50" oninput="document.getElementById('briLabel').innerText=this.value+'%'">
+<label><span>Contrast</span><b id="conLabel">50%</b></label>
+<input type="range" id="conSlider" min="0" max="100" value="50" oninput="document.getElementById('conLabel').innerText=this.value+'%'">
+<label><span>Saturation</span><b id="satLabel">50%</b></label>
+<input type="range" id="satSlider" min="0" max="100" value="50" oninput="document.getElementById('satLabel').innerText=this.value+'%'">
+</div>
 
-<button class="optBtn" id="optBtn" onclick="optimize()">⚡ OPTIMIZE VIDEO - <span id="optQ">HD 1080p 60FPS</span></button>
+<div class="card">
+<h3>🎛️ Advanced Settings</h3>
+<div class="toggleRow"><span>🔇 Denoise</span><div class="switch on" onclick="toggleSw(this)"></div></div>
+<div class="toggleRow"><span>📹 Stabilization</span><div class="switch" onclick="toggleSw(this)"></div></div>
+<div class="toggleRow"><span>🎨 HDR Enhance</span><div class="switch" onclick="toggleSw(this)"></div></div>
+<div class="toggleRow"><span>💧 Watermark Remove</span><div class="switch" onclick="toggleSw(this)"></div></div>
+<label><span>Output Format</span></label>
+<select id="formatSel"><option>MP4</option><option>MOV</option><option>MKV</option><option>WEBM</option></select>
+<label><span>Codec</span></label>
+<select id="codecSel"><option>H.264</option><option>H.265 - HEVC</option><option>VP9</option><option>AV1</option></select>
+</div>
+
+<div class="card">
+<button class="optBtn" onclick="optimize()">⚡ OPTIMIZE VIDEO - <span id="optQ">HD 1080p 60FPS</span></button>
 <div class="progress" id="progWrap"><div id="progBar"></div></div>
 <div id="status" class="center">Ready to optimize</div>
 <button class="premiumBtn" onclick="buyPremium()">👑 UNLOCK PREMIUM - 4K / 8K - Rs 999</button>
 </div>
 
 <div class="card">
+<h3>🕒 Recent Videos - History</h3>
+<div id="histList"><div class="center">Abhi koi video nahi hai - Pehla video optimize karo</div></div>
+</div>
+
+<div class="card">
 <h3>💎 Premium Features</h3>
-<p style="font-size:13px;color:#ccc;line-height:1.7">✅ 4K 60 FPS & 4K 120 FPS<br>✅ 8K 120 FPS<br>✅ No Watermark<br>✅ Batch Processing<br>✅ Priority Speed</p>
+<p style="font-size:13px;color:#ccc;line-height:1.7">✅ HD 1080p 60FPS - FREE<br>✅ 4K 60 FPS<br>✅ 4K 120 FPS<br>✅ 8K 120 FPS<br>✅ FFmpeg Engine<br>✅ No Watermark<br>✅ Batch Processing</p>
 </div>
 
 <script>
-var q="HD 1080p 60FPS";
-var selQ="1080p";
-var isPrem=false;
-var deferredPrompt=null;
-var videoFile=null;
-
+var q="HD 1080p 60FPS"; var selQ="1080p"; var engine="orig"; var isPrem=false; var deferredPrompt=null; var videoFile=null; var signing=false; var totalCount=0;
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;});
-function installApp(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(function(r){deferredPrompt=null;});}else{alert("Browser menu (3 dots) > Add to Home Screen / Install App dabao");}}
-
+function installApp(){if(deferredPrompt){deferredPrompt.prompt();}else{alert("Browser menu > Add to Home Screen dabao");}}
+function doSignIn(){
+if(signing)return;
+if(document.getElementById("signTxt").innerText=="SIGNED IN")return;
+signing=true; var dot=document.getElementById("signDot"); var txt=document.getElementById("signTxt");
+dot.className="dot blink"; txt.innerText="SIGNING...";
+setTimeout(function(){dot.className="dot done"; txt.innerText="SIGNED IN"; signing=false; localStorage.setItem("pixelpure_signed","1");},2500);
+}
+if(localStorage.getItem("pixelpure_signed")=="1"){document.getElementById("signDot").className="dot done";document.getElementById("signTxt").innerText="SIGNED IN";}
+if(localStorage.getItem("pixelpure_premium")=="1"){document.getElementById("dashPlan").innerText="👑 PREMIUM";document.getElementById("dashPlan").style.color="#00FF00";}
+function toggleSw(el){el.classList.toggle("on");}
+function selectEngine(e,btn){
+engine=e;
+document.getElementById("engOrig").classList.remove("on"); document.getElementById("engFfmpeg").classList.remove("on");
+btn.classList.add("on");
+document.getElementById("engDesc").innerText = e=="orig" ? "Original Engine: Fast, FREE, Simple Enhancement" : "FFmpeg Engine: Professional, High Quality, Slow but Best 4K";
+}
 function isPremium(){return isPrem || localStorage.getItem("pixelpure_premium")=="1";}
-function buyPremium(){localStorage.setItem("pixelpure_premium","1");isPrem=true;alert("Premium Unlocked! Ab 4K / 8K use kar sakte ho");update();}
-
+function buyPremium(){localStorage.setItem("pixelpure_premium","1");isPrem=true;document.getElementById("dashPlan").innerText="👑 PREMIUM";alert("Premium Unlocked!");update();}
 function selectQ(m,btn){
-if((m=="4k"||m=="4k120"||m=="8k")&&!isPremium()){alert("🔒 Premium Locked!\n4K / 8K ke liye Premium lo - Rs 999");return;}
+if((m=="4k"||m=="4k120"||m=="8k")&&!isPremium()){alert("🔒 Premium Locked! 4K / 8K ke liye Premium lo");return;}
 selQ=m;
 document.querySelectorAll('.oneRow button').forEach(function(b){b.classList.remove('on');});
 if(btn)btn.classList.add('on');
-applyQualityPreset(m);
-update();
+applyQualityPreset(m); update();
 }
-
 function applyQualityPreset(m){
-var fpsS=document.getElementById("fpsSlider");
-var fpsL=document.getElementById("fpsLabel");
-var qb=document.getElementById("qualityBadge");
-var brV=document.getElementById("brSlider")?document.getElementById("brSlider").value:20;
-if(m=="8k"){if(fpsS)fpsS.value=5;if(fpsL)fpsL.innerText="120 FPS";if(qb)qb.innerText="8K - 120 FPS - "+brV+" Mbps";q="8K 120FPS";}
-else if(m=="4k120"){if(fpsS)fpsS.value=5;if(fpsL)fpsL.innerText="120 FPS";if(qb)qb.innerText="4K - 120 FPS - "+brV+" Mbps";q="4K 120FPS";}
-else if(m=="4k"){if(fpsS)fpsS.value=3;if(fpsL)fpsL.innerText="60 FPS";if(qb)qb.innerText="4K - 60 FPS - "+brV+" Mbps";q="4K 60FPS";}
-else{if(fpsS)fpsS.value=3;if(fpsL)fpsL.innerText="60 FPS";if(qb)qb.innerText="HD 1080p - 60 FPS - "+brV+" Mbps";q="HD 1080p 60FPS";}
+var fpsS=document.getElementById("fpsSlider"); var fpsL=document.getElementById("fpsLabel"); var qb=document.getElementById("qualityBadge"); var brV=document.getElementById("brSlider").value;
+if(m=="8k"){fpsS.value=5;fpsL.innerText="120 FPS";qb.innerText="8K - 120 FPS - "+brV+" Mbps";q="8K 120FPS";}
+else if(m=="4k120"){fpsS.value=5;fpsL.innerText="120 FPS";qb.innerText="4K - 120 FPS - "+brV+" Mbps";q="4K 120FPS";}
+else if(m=="4k"){fpsS.value=3;fpsL.innerText="60 FPS";qb.innerText="4K - 60 FPS - "+brV+" Mbps";q="4K 60FPS";}
+else{fpsS.value=3;fpsL.innerText="60 FPS";qb.innerText="HD 1080p - 60 FPS - "+brV+" Mbps";q="HD 1080p 60FPS";}
 }
-
 function syncFPS(){
-var vals=[24,30,50,60,90,120];
-var fpsS=document.getElementById("fpsSlider");
-var fps=vals[parseInt(fpsS.value)]||60;
+var vals=[24,30,50,60,90,120]; var fps=vals[parseInt(document.getElementById("fpsSlider").value)]||60;
 document.getElementById("fpsLabel").innerText=fps+" FPS";
-var brV=document.getElementById("brSlider")?document.getElementById("brSlider").value:20;
-var qb=document.getElementById("qualityBadge");
-var res="HD 1080p";
-if(selQ=="8k")res="8K";
-else if(selQ=="4k"||selQ=="4k120")res="4K";
-if(qb)qb.innerText=res+" - "+fps+" FPS - "+brV+" Mbps";
-if(selQ=="8k")q="8K "+fps+"FPS";
-else if(selQ=="4k"||selQ=="4k120")q="4K "+fps+"FPS";
-else q="HD 1080p "+fps+"FPS";
+var brV=document.getElementById("brSlider").value; var res="HD 1080p";
+if(selQ=="8k")res="8K"; else if(selQ=="4k"||selQ=="4k120")res="4K";
+document.getElementById("qualityBadge").innerText=res+" - "+fps+" FPS - "+brV+" Mbps";
+if(selQ=="8k")q="8K "+fps+"FPS"; else if(selQ=="4k"||selQ=="4k120")q="4K "+fps+"FPS"; else q="HD 1080p "+fps+"FPS";
 update();
 }
-
 function syncBR(){
-var br=document.getElementById("brSlider").value;
-document.getElementById("brLabel").innerText=br+" Mbps";
-var fps=document.getElementById("fpsLabel").innerText;
-var res="HD 1080p";
-if(selQ=="8k")res="8K";
-else if(selQ=="4k"||selQ=="4k120")res="4K";
+var br=document.getElementById("brSlider").value; document.getElementById("brLabel").innerText=br+" Mbps";
+var fps=document.getElementById("fpsLabel").innerText; var res="HD 1080p";
+if(selQ=="8k")res="8K"; else if(selQ=="4k"||selQ=="4k120")res="4K";
 document.getElementById("qualityBadge").innerText=res+" - "+fps+" - "+br+" Mbps";
 }
-
-function update(){
-document.getElementById("selText").innerText=q;
-document.getElementById("optQ").innerText=q;
-}
-
-function loadVideo(e){
-var f=e.target.files[0];
-if(!f)return;
-videoFile=f;
-var v=document.getElementById("preview");
-v.src=URL.createObjectURL(f);
-v.style.display="block";
-document.getElementById("status").innerText="Video Loaded: "+f.name;
-}
-
+function update(){document.getElementById("selText").innerText=q; document.getElementById("optQ").innerText=q;}
+function loadVideo(e){var f=e.target.files[0]; if(!f)return; videoFile=f; totalCount++; document.getElementById("statTotal").innerText=totalCount; var v=document.getElementById("preview"); v.src=URL.createObjectURL(f); v.style.display="block"; document.getElementById("status").innerText="Video Loaded: "+f.name;}
 function optimize(){
 if(!videoFile){alert("Pehle video select karo!");return;}
-var wrap=document.getElementById("progWrap");
-var bar=document.getElementById("progBar");
-wrap.style.display="block";
-var p=0;
-document.getElementById("status").innerText="Optimizing to "+q+"...";
-var iv=setInterval(function(){
-p+=Math.random()*12;
-if(p>=100){p=100;clearInterval(iv);document.getElementById("status").innerText="✅ Done! "+q+" me Optimized!";alert("Done! Video "+q+" me Optimized!");}
-bar.style.width=p+"%";
-},300);
+var wrap=document.getElementById("progWrap"); var bar=document.getElementById("progBar"); wrap.style.display="block"; var p=0;
+document.getElementById("status").innerText="Optimizing with "+engine+" to "+q+"...";
+var iv=setInterval(function(){p+=Math.random()*12; if(p>=100){p=100;clearInterval(iv);document.getElementById("status").innerText="✅ Done! "+q+" me Optimized!"; document.getElementById("statDone").innerText=parseInt(document.getElementById("statDone").innerText)+1; document.getElementById("histList").innerHTML='<div class="histItem"><span>🎬 '+videoFile.name+'<br><small>'+q+' • '+engine+'</small></span><b>✅ Done</b></div>'+document.getElementById("histList").innerHTML; alert("Done! "+q+" me Optimized!");} bar.style.width=p+"%";},300);
 }
 update();
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
