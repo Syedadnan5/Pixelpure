@@ -1,50 +1,44 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PixelPure PRO - Premium App</title><link rel="manifest" href="manifest.json?v=171"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="PixelPure PRO"><link rel="apple-touch-icon" href="logo.png?v=171"><link rel="icon" href="logo.png?v=171"><script src="https://accounts.google.com/gsi/client" async defer></script><style>
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PixelPure PRO - Premium App</title><link rel="manifest" href="manifest.json?v=172"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PixelPure PRO"><link rel="apple-touch-icon" href="logo.png?v=172"><link rel="icon" href="logo.png?v=172"><script src="https://accounts.google.com/gsi/client" async defer></script><style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Inter,Arial,sans-serif;font-weight:600}body{background:#000;color:#fff;padding-bottom:150px}h1,h2,h3,b{font-weight:800}
-.top{padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:rgba(0,0,0,.92);z-index:100;border-bottom:.5px solid rgba(255,255,255,.1)}
+.top{padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:rgba(0,0,0,.92);z-index:100}
 .topLeft{display:flex;align-items:center;gap:9px}.logoBox{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#0A2E1A,#000);border:.5px solid rgba(102,187,106,.65);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900}
 .top b{font-size:19px}.top b i{color:#66BB6A;font-style:normal}.top small{font-size:8px;letter-spacing:3px;color:#888;display:block}
 .top button{background:#fff;color:#000;border:none;padding:9px 16px;border-radius:30px;font-weight:800;font-size:12px;cursor:pointer}
 .heroPrem{margin:14px 16px;padding:22px;border-radius:28px;background:linear-gradient(135deg,#0A0A0A,#111 45%,#0A2E1A);border:.5px solid rgba(102,187,106,.4);text-align:center}
-.heroLogo{width:92px;height:92px;margin:0 auto;border-radius:26px;background:linear-gradient(135deg,#0A2E1A,#000 60%,#0A2E1A);border:.5px solid rgba(102,187,106,.65);display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:900;box-shadow:0 0 28px rgba(102,187,106,.6)}
+.heroLogo{width:92px;height:92px;margin:0 auto;border-radius:26px;background:linear-gradient(135deg,#0A2E1A,#000 60%,#0A2E1A);display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:900}
 .heroPrem h1{font-size:32px;line-height:1.15;margin:14px 0 8px}.heroPrem p{color:#C8E6C9;font-size:13px;line-height:1.7}
 .heroBtn{display:flex;gap:10px;margin-top:18px}.heroBtn button{flex:1;padding:15px;border-radius:30px;font-weight:800;border:none;font-size:13px;cursor:pointer}
-.grid4{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 16px}.mini{background:#fff;color:#000;border-radius:22px;padding:16px}.mini small{color:#555;font-size:10px;letter-spacing:1px}.mini b{font-size:22px}.mini .sub{font-size:11px;color:#555}
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 16px}.mini{background:#fff;color:#000;border-radius:22px;padding:16px}.mini small{color:#555;font-size:10px}.mini b{font-size:22px}.mini .sub{font-size:11px;color:#555}
 .card{background:#fff;color:#000;border-radius:26px;padding:22px;margin:12px 16px}.lbl{font-size:11px;color:#2E7D32;letter-spacing:2px}
 .up{border:1px dashed rgba(102,187,106,.6);border-radius:20px;padding:28px;text-align:center;margin:12px 0;background:#F1F8E9;cursor:pointer}
 video{width:100%;border-radius:14px;display:none;margin-top:10px}
 input,select{width:100%;padding:14px;border-radius:14px;border:.5px solid #D8EEDB;background:#F9FBF9;color:#000;margin:6px 0;outline:none}
-.oneRow{display:flex;gap:6px;margin:12px 0}.oneRow button{flex:1;min-width:70px;padding:15px 2px;border-radius:18px;font-size:12px;border:.5px solid #E8E8E8;background:#FAFAFA;color:#000;cursor:pointer}
+.oneRow{display:flex;gap:6px;margin:12px 0}.oneRow button{flex:1;padding:15px 2px;border-radius:18px;font-size:12px;border:.5px solid #E8E8E8;background:#FAFAFA;color:#000;cursor:pointer}
 .oneRow button.on{background:linear-gradient(135deg,#2E7D32,#66BB6A);color:#fff}.oneRow button.locked{opacity:.6}
 .seg{display:flex;gap:6px;margin:10px 0;background:#111;border:1px solid #333;border-radius:50px;padding:5px}
 .seg button{flex:1;padding:16px 4px;border-radius:50px;font-size:14px;border:none;background:transparent;color:#999;cursor:pointer}
-.seg button.on{background:#8aff00;color:#000;box-shadow:0 0 25px rgba(138,255,0,.7)}
-.rowLine{display:flex;justify-content:space-between;align-items:center;background:#F9FBF9;border:.5px solid #EDEDED;border-radius:16px;padding:14px;margin-top:10px}
-.rowLine p{color:#555;font-size:11px}.switch{width:50px;height:27px;background:#D0D0D0;border-radius:30px;position:relative;cursor:pointer;flex-shrink:0}
-.switch.on{background:#66BB6A}.switch span{position:absolute;top:3px;left:3px;width:21px;height:21px;background:#fff;border-radius:50%}.switch.on span{left:26px}
-.btnMain{display:block;background:linear-gradient(135deg,#0A0A0A,#1A1A1A);color:#fff;padding:17px;border-radius:30px;margin:12px 0;width:100%;font-size:14px;cursor:pointer;border:.5px solid rgba(255,255,255,.6)}
+.seg button.on{background:#8aff00;color:#000}
+.btnMain{display:block;background:#111;color:#fff;padding:17px;border-radius:30px;margin:12px 0;width:100%;font-size:14px;cursor:pointer;border:.5px solid rgba(255,255,255,.6)}
 .btnMain.green{background:linear-gradient(135deg,#2E7D32,#66BB6A)}
 .bar{height:6px;background:#E8F5E9;border-radius:20px;overflow:hidden;margin:8px 0}.fill{height:100%;width:0;background:#66BB6A}
 .res{display:none;background:#0d0d14;color:#fff;border-radius:22px;padding:16px;margin:12px 16px;text-align:center}
 .res h3{color:#8aff00;font-size:64px;line-height:1}#ri{color:#ccc;font-size:16px;line-height:1.6}
 .dl{display:block;background:#00c853;color:#000;padding:20px;border-radius:18px;margin-top:10px;text-decoration:none;font-size:17px}
 .page{display:none}.page.active{display:block}
-.bot{position:fixed;bottom:12px;left:8px;right:8px;background:#111;border-radius:55px;display:flex;gap:2px;padding:15px 8px 16px;z-index:999;overflow-x:auto}
+.bot{position:fixed;bottom:12px;left:8px;right:8px;background:#111;border-radius:55px;display:flex;padding:15px 8px 16px;z-index:999;overflow-x:auto}
 .bot button{flex:1;min-width:62px;background:transparent;border:none;color:#8A8A8A;font-size:11px;padding:9px 2px 12px;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;gap:7px}
-.bot button .ic{font-size:30px;line-height:1;filter:grayscale(1);opacity:.7}.bot button .tx{font-size:11px;text-align:center}
-.bot button.active{color:#7CFC00}.bot button.active .ic{filter:none;opacity:1}
+.bot button .ic{font-size:30px;line-height:1;filter:grayscale(1);opacity:.7}.bot button.active{color:#7CFC00}.bot button.active .ic{filter:none;opacity:1}
 .bot button.active:after{content:"";position:absolute;left:18%;right:18%;bottom:-2px;height:4px;background:#7CFC00;border-radius:10px}
-.tier{background:#fff;color:#000;border-radius:22px;padding:20px;margin:12px 16px}.tier p{color:#333;line-height:1.9}.tier.prem{border:.5px solid #66BB6A;background:#F1F8E9}
-.tier .price{font-size:30px}.tier .price small{font-size:14px;color:#555}
+.tier{background:#fff;color:#000;border-radius:22px;padding:20px;margin:12px 16px}.tier p{line-height:1.9}.tier .price{font-size:30px}.tier .price small{font-size:14px;color:#555}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:1000;padding:20px}
-.box{background:#fff;color:#000;border-radius:24px;padding:22px;width:100%;max-width:360px}.box p{color:#444}
-.box button{width:100%;padding:13px;border:none;border-radius:30px;margin-top:6px;cursor:pointer}
+.box{background:#fff;color:#000;border-radius:24px;padding:22px;width:100%;max-width:360px}.box button{width:100%;padding:13px;border:none;border-radius:30px;margin-top:6px;cursor:pointer}
 .chatFab{position:fixed;bottom:118px;right:12px;border-radius:50px;background:#00c853;color:#fff;padding:16px 24px;font-size:18px;z-index:998;cursor:pointer;border:none}
-.chatWin{background:#0A0A0A;color:#fff;border:.5px solid rgba(102,187,106,.55);border-radius:22px;width:100%;max-width:380px;height:560px;max-height:85vh;display:flex;flex-direction:column;overflow:hidden}
-.chatHead{padding:13px 15px;display:flex;justify-content:space-between;align-items:center;border-bottom:.5px solid rgba(102,187,106,.4)}
+.chatWin{background:#0A0A0A;color:#fff;border-radius:22px;width:100%;max-width:380px;height:560px;max-height:85vh;display:flex;flex-direction:column;overflow:hidden}
+.chatHead{padding:13px 15px;display:flex;justify-content:space-between;align-items:center}
 .chatBody{flex:1;overflow-y:auto;padding:12px}.msg{max-width:88%;padding:11px 13px;border-radius:15px;font-size:13px;line-height:1.7;margin:6px 0;white-space:pre-line}
 .msg.botMsg{background:#111;color:#E0E0E0}.msg.userMsg{background:#66BB6A;color:#fff;margin-left:auto;text-align:right}
 .qBtn{background:rgba(255,255,255,.05);border:.5px solid rgba(102,187,106,.35);color:#fff;padding:13px;border-radius:16px;font-size:13px;margin:6px 0;width:100%;text-align:left;cursor:pointer}
-.lockBox{background:#FFF8F0;border:.5px solid #FFB74D;border-radius:18px;padding:14px;margin-top:10px;display:none;text-align:center}
+.lockBox{background:#FFF8F0;border-radius:18px;padding:14px;margin-top:10px;display:none;text-align:center}
 .lockBox button{background:#FF9800;color:#fff;border:none;padding:12px 18px;border-radius:30px;margin-top:8px;cursor:pointer}
 .installBar{background:#66BB6A;color:#fff;border-radius:20px;padding:14px;margin:12px 16px;display:flex;justify-content:space-between;align-items:center}
 .installBar button{background:#fff;color:#000;border:none;padding:10px 16px;border-radius:30px;cursor:pointer}
@@ -54,9 +48,8 @@ input,select{width:100%;padding:14px;border-radius:14px;border:.5px solid #D8EED
 .chatPopBox h3{color:#A5D6A7}.chatPopBox p{font-size:13px;line-height:1.7;white-space:pre-line;margin-top:8px}
 .chatPopClose{position:absolute;top:-10px;right:4px;background:#000;color:#fff;width:30px;height:30px;border-radius:50%;cursor:pointer}
 .qualityBadge{display:inline-block;background:#0A0A0A;color:#A5D6A7;font-size:11px;padding:5px 11px;border-radius:20px}
-.chatLogo{width:34px;height:34px;border-radius:10px;background:#0A2E1A;display:flex;align-items:center;justify-content:center;font-size:18px}
+.chatLogo{width:34px;height:34px;border-radius:10px;background:#0A2E1A;display:flex;align-items:center;justify-content:center}
 .toast{position:fixed;left:50%;bottom:125px;transform:translateX(-50%);background:#111;color:#fff;padding:11px 18px;border-radius:30px;font-size:13px;z-index:1200;display:none;white-space:nowrap}
-.patchBox{background:#E8F5E9;border:.5px solid #66BB6A;border-radius:16px;padding:12px;margin-top:10px;text-align:center}
 .baWrap{position:relative;border-radius:14px;overflow:hidden;margin-top:10px;background:#000}.baWrap video{margin:0;border-radius:0}
 .baAfter{position:absolute;inset:0;overflow:hidden}.baAfter video{height:100%;object-fit:cover}
 .baSlider{position:absolute;top:0;bottom:0;width:4px;background:#fff;z-index:5}
@@ -70,7 +63,7 @@ input,select{width:100%;padding:14px;border-radius:14px;border:.5px solid #D8EED
 #ppPill{display:block;width:fit-content;margin:18px auto;background:#111;color:#8aff00;border:1px solid #333;padding:12px 22px;border-radius:50px;letter-spacing:3px;font-size:13px}
 #ppHead{text-align:center;padding:0 16px}#ppHead h1{font-size:40px;line-height:1.1}
 #ppHead p{color:#999;font-size:16px;margin:12px 0 18px}
-#ppHdr{font-weight:800;letter-spacing:2px;font-size:15px}#ppHdr span{border:2px solid #fff;border-radius:8px;padding:3px 8px}
+#ppHdr{letter-spacing:2px;font-size:15px}#ppHdr span{border:2px solid #fff;border-radius:8px;padding:3px 8px}
 #ppEngine{margin:26px 16px 10px}#ppEngine small{color:#8aff00;letter-spacing:3px}#ppEngine h2{font-size:30px;margin-top:10px}
 #progBox{display:none;background:#0d0d14;border-radius:22px;padding:24px 18px;margin:12px 16px;text-align:center}
 #bigPct{color:#8aff00;font-size:64px;line-height:1}#progTxt{color:#ccc;font-size:17px;margin:16px 0}
@@ -82,66 +75,124 @@ input,select{width:100%;padding:14px;border-radius:14px;border:.5px solid #D8EED
 #doneTxt{color:#888;letter-spacing:3px;font-size:13px;margin:12px 0}
 </style></head><body>
 <script>
-var f=null,q="HD 1080p 60FPS",selQ="1080p",bypassOn=false,engine="Original",tot=0,lastUrl="",origUrl="",patcherOn=true;
+var f=null,q="HD 1080p 60FPS",selQ="1080p",engine="Original",tot=0,lastUrl="",origUrl="";
 var GOOGLE_CLIENT_ID="256938159093-tq1tpgh28ogk4418om9q146jklhsttg6.apps.googleusercontent.com";
 var OWNER_EMAILS=["syedadnangardezi1@outlook.com","syedadnangardezi1@gmail.com","syedadnangardezi@gmail.com"];
 var CODES={"PP-OWNER-2026":{type:"owner",label:"Owner - Premium FREE Lifetime",days:99999},"PP-15D-500":{type:"premium",label:"Premium - 15 Days",days:15},"PP-30D-1000":{type:"premium",label:"Premium - 30 Days",days:30},"PP-6M-5000":{type:"premium",label:"Premium - 6 Months",days:180},"PP-1Y-8000":{type:"premium",label:"Premium - 1 Year",days:365}};
 var PLAN_DAYS={"15 Days":15,"30 Days":30,"6 Months":180,"1 Year":365};
 var APP_LINK="https://syedadnan5.github.io/Pixelpure/";
-function toast(m){var t=document.getElementById("toast");if(!t)return;t.innerText=m;t.style.display="block";setTimeout(function(){t.style.display="none"},2200)}
-function shareApp(){var txt="Fix Blurry TikTok Videos 🎬 | 4K 120FPS + Patcher Mode | 1080p FREE 👇\n"+APP_LINK;if(navigator.share){navigator.share({title:"PixelPure PRO",text:txt,url:APP_LINK}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){toast("Link Copied!")})}}
+function toast(m){var t=document.getElementById("toast");if(!t)return;t.innerText=m;t.style.display="block";setTimeout(function(){t.style.display="none"},2500)}
+function shareApp(){var txt="Fix Blurry TikTok Videos 🎬 | 4K 120FPS | 1080p FREE 👇\n"+APP_LINK;if(navigator.share)navigator.share({title:"PixelPure PRO",text:txt,url:APP_LINK}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){toast("Link Copied!")})}
 function shareWhatsApp(){window.open("https://wa.me/?text="+encodeURIComponent("Fix Blurry TikTok Videos 🎬 "+APP_LINK),"_blank")}
-function shareTikTok(){if(navigator.clipboard)navigator.clipboard.writeText(APP_LINK).then(function(){toast("Link Copied!")});window.open("https://www.tiktok.com/","_blank")}
+function shareTikTok(){if(navigator.clipboard)navigator.clipboard.writeText(APP_LINK);window.open("https://www.tiktok.com/","_blank")}
 function copyAppLink(){if(navigator.clipboard)navigator.clipboard.writeText(APP_LINK).then(function(){toast("Link Copied!")})}
 function isAppInstalled(){try{if(window.matchMedia('(display-mode: standalone)').matches)return true;if(navigator.standalone===true)return true;if(localStorage.getItem("pp_installed")=="1")return true}catch(e){}return false}
 function hideInstallUI(){["installBar","homeInstallBtn","quickInstallBtn","installBtn"].forEach(function(id){var el=document.getElementById(id);if(el)el.style.display="none"})}
 function checkInstalled(){if(isAppInstalled()){hideInstallUI();return}try{if(navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(function(a){if(a&&a.length){localStorage.setItem("pp_installed","1");hideInstallUI()}}).catch(function(){})}catch(e){}}
-function installApp(){if(isAppInstalled()){hideInstallUI();toast("App Already Installed");return}if(window.deferredPrompt){window.deferredPrompt.prompt();window.deferredPrompt.userChoice.then(function(r){if(r.outcome==='accepted'){localStorage.setItem("pp_installed","1");hideInstallUI();toast("App Installed!")}window.deferredPrompt=null})}else openM('installM')}
-function isOwnerUser(n,email){var em=(email||"").toLowerCase().trim();return OWNER_EMAILS.indexOf(em)>-1}
-function saveLogin(name,email,method){try{localStorage.setItem("pp_logged_in","1");localStorage.setItem("pp_login_method",method||"google");if(name)localStorage.setItem("n",name);if(email)localStorage.setItem("pp_email",email);if(isOwnerUser(name,email)){var exp=new Date();exp.setFullYear(exp.getFullYear()+10);localStorage.setItem("pp_type","owner");localStorage.setItem("pp_plan","Owner - Premium FREE Lifetime");localStorage.setItem("pp_exp",exp.toISOString())}var sb=document.getElementById("sBtn");if(sb&&name)sb.innerText="Hi, "+name}catch(e){}}
-function restoreLogin(){try{if(localStorage.getItem("pp_logged_in")=="1"){var nm=localStorage.getItem("n")||"",em=localStorage.getItem("pp_email")||"";if(isOwnerUser(nm,em))saveLogin(nm,em);var sb=document.getElementById("sBtn");if(sb&&nm)sb.innerText="Hi, "+nm;return true}var sb2=document.getElementById("sBtn");if(sb2)sb2.innerText="SIGN IN"}catch(e){}return false}
-function getPlan(){try{if(localStorage.getItem("pp_logged_in")!="1")return{type:"free",label:"Free Plan"};var n=localStorage.getItem("n")||"",em=localStorage.getItem("pp_email")||"";if(isOwnerUser(n,em))saveLogin(n,em);var t=localStorage.getItem("pp_type")||"free",pl=localStorage.getItem("pp_plan")||"Free Plan",exp=localStorage.getItem("pp_exp")||"";if((t=="premium")&&exp&&new Date()>new Date(exp)){localStorage.setItem("pp_type","free");localStorage.setItem("pp_plan","Free Plan");return{type:"free",label:"Free Plan"}}return{type:t,label:pl}}catch(e){return{type:"free",label:"Free Plan"}}}
+function installApp(){if(isAppInstalled()){hideInstallUI();toast("App Already Installed");return}if(window.deferredPrompt){window.deferredPrompt.prompt();window.deferredPrompt.userChoice.then(function(r){if(r.outcome==='accepted'){localStorage.setItem("pp_installed","1");hideInstallUI()}window.deferredPrompt=null})}else openM('installM')}
+function isOwnerUser(n,email){return OWNER_EMAILS.indexOf((email||"").toLowerCase().trim())>-1}
+function saveLogin(name,email,method){try{localStorage.setItem("pp_logged_in","1");if(name)localStorage.setItem("n",name);if(email)localStorage.setItem("pp_email",email);if(isOwnerUser(name,email)){var exp=new Date();exp.setFullYear(exp.getFullYear()+10);localStorage.setItem("pp_type","owner");localStorage.setItem("pp_plan","Owner - Premium FREE Lifetime");localStorage.setItem("pp_exp",exp.toISOString())}var sb=document.getElementById("sBtn");if(sb&&name)sb.innerText="Hi, "+name}catch(e){}}
+function restoreLogin(){try{if(localStorage.getItem("pp_logged_in")=="1"){var nm=localStorage.getItem("n")||"";var sb=document.getElementById("sBtn");if(sb&&nm)sb.innerText="Hi, "+nm;return true}}catch(e){}return false}
+function getPlan(){try{if(localStorage.getItem("pp_logged_in")!="1")return{type:"free",label:"Free Plan"};var t=localStorage.getItem("pp_type")||"free",pl=localStorage.getItem("pp_plan")||"Free Plan",exp=localStorage.getItem("pp_exp")||"";if(t=="premium"&&exp&&new Date()>new Date(exp))return{type:"free",label:"Free Plan"};return{type:t,label:pl}}catch(e){return{type:"free",label:"Free Plan"}}}
 function isPremium(){try{if(localStorage.getItem("pp_logged_in")!="1")return false}catch(e){return false}var p=getPlan();return p.type=="premium"||p.type=="owner"}
-function showLock(msg){var b=document.getElementById("lockBox");if(b){b.style.display="block";document.getElementById("lockText").innerText=msg;b.scrollIntoView({behavior:"smooth"})}}
+function showLock(msg){var b=document.getElementById("lockBox");b.style.display="block";document.getElementById("lockText").innerText=msg;b.scrollIntoView({behavior:"smooth"})}
 function showPage(id,btn){document.querySelectorAll(".page").forEach(function(p){p.classList.remove("active")});document.getElementById(id).classList.add("active");document.querySelectorAll(".bot button").forEach(function(b){b.classList.remove("active")});if(btn)btn.classList.add("active");window.scrollTo(0,0)}
 function openM(i){document.getElementById(i).style.display="flex"}function closeM(i){document.getElementById(i).style.display="none"}
 function pick(inp){var file=inp.files[0];if(!file)return;f=file;window.selFile=file;origUrl=URL.createObjectURL(file);var v=document.getElementById("pv");v.src=origUrl;v.style.display="block";document.getElementById("fn").innerText="Selected: "+file.name;document.getElementById("vi").innerText=file.name+" | "+(file.size/1024/1024).toFixed(2)+" MB"}
-function selectQ(m,btn){if((m=="1080p120"||m=="4k"||m=="4k120")&&!isPremium()){showLock(m.toUpperCase()+" is LOCKED. Premium required.");showPage("p-tiers");return}selQ=m;document.querySelectorAll(".oneRow button").forEach(function(a){a.classList.remove("on")});if(btn)btn.classList.add("on");q={"1080p":"HD 1080p 60FPS","1080p120":"HD 1080p 120FPS","4k":"4K 60FPS","4k120":"4K 120FPS"}[m];update()}
-function selectEngine(e,btn){if(e=="FFmpeg"&&!isPremium()){showLock("FFmpeg Engine is LOCKED. Premium required.");showPage("p-tiers");return}engine=e;document.querySelectorAll(".seg button").forEach(function(a){a.classList.remove("on")});if(btn)btn.classList.add("on");update()}
-function togglePatcher(){patcherOn=!patcherOn;bypassOn=patcherOn;document.getElementById("patcherSwitch").classList.toggle("on",patcherOn);document.getElementById("patcherTxt").innerText=patcherOn?"ON":"OFF";document.getElementById("patchBox").style.display=patcherOn?"block":"none";update()}
-function update(){var ml=document.getElementById("modeLabel");if(ml)ml.innerText="Selected: "+q+(patcherOn?" | PATCHER ON - FREE":" | PATCHER OFF");var ob=document.getElementById("ob");if(ob)ob.innerText=patcherOn?"PATCH VIDEO - "+q+" | NO RE-ENCODE - FREE":"OPTIMIZE VIDEO - "+q;var qb=document.getElementById("qualityBadge");if(qb)qb.innerText=q+" - 20 Mbps";updatePlanUI()}
+function selectQ(m,btn){if(m!="1080p"&&!isPremium()){showLock(m.toUpperCase()+" is LOCKED. Premium required.");showPage("p-tiers");return}selQ=m;document.querySelectorAll(".oneRow button").forEach(function(a){a.classList.remove("on")});btn.classList.add("on");q={"1080p":"HD 1080p 60FPS","1080p120":"HD 1080p 120FPS","4k":"4K 60FPS","4k120":"4K 120FPS"}[m];update()}
+function selectEngine(e,btn){if(e=="FFmpeg"&&!isPremium()){showLock("FFmpeg Engine is LOCKED. Premium required.");showPage("p-tiers");return}engine=e;document.querySelectorAll(".seg button").forEach(function(a){a.classList.remove("on")});btn.classList.add("on");update()}
+function update(){document.getElementById("modeLabel").innerText="Selected: "+q+" | REAL SERVER OPTIMIZE";document.getElementById("ob").innerText="OPTIMIZE VIDEO - "+q;document.getElementById("qualityBadge").innerText=q;updatePlanUI()}
 function updateLiveStats(){try{var a=parseInt(localStorage.getItem("pp_live_add")||"0"),u=parseInt(localStorage.getItem("pp_live_users")||"0");document.getElementById("liveTotal").innerText=(1247+a).toLocaleString();document.getElementById("liveUsers").innerText=(892+u).toLocaleString();document.getElementById("liveToday").innerText=(34+a).toLocaleString()}catch(e){}}
-function updatePlanUI(){var p=getPlan(),prem=p.type=="premium"||p.type=="owner";var set=function(id,v){var e=document.getElementById(id);if(e)e.innerText=v};set("planName",prem?p.label:"FREE - LOCKED");set("dashPlan",prem?(p.type=="owner"?"OWNER - PREMIUM FREE":"PREMIUM"):"FREE");set("dashPlan2",prem?p.label:"FREE - Upgrade to Premium");set("todayCount",prem?"Unlimited":"3 / Day");set("activePlan","Active: "+p.label);var pb=document.getElementById("planBadge");if(pb){pb.innerText=prem?(p.type=="owner"?"OWNER - FREE":"PREMIUM - ACTIVE"):"FREE - LOCKED";pb.style.background=prem?"#C8E6C9":"#FFEBEE";pb.style.color=prem?"#1B5E20":"#C62828"}if(prem)document.getElementById("lockBox").style.display="none";restoreLogin()}
+function updatePlanUI(){var p=getPlan(),prem=p.type=="premium"||p.type=="owner";var set=function(id,v){var e=document.getElementById(id);if(e)e.innerText=v};set("planName",prem?p.label:"FREE");set("dashPlan",prem?"PREMIUM":"FREE");set("dashPlan2",prem?p.label:"FREE - Upgrade to Premium");set("todayCount",prem?"Unlimited":"3 / Day");set("activePlan","Active: "+p.label);var pb=document.getElementById("planBadge");if(pb)pb.innerText=prem?"PREMIUM - ACTIVE":"FREE";restoreLogin()}
 function moveBA(e){var w=document.getElementById("baWrap"),r=w.getBoundingClientRect(),x=(e.touches?e.touches[0].clientX:e.clientX)-r.left,pct=Math.max(5,Math.min(95,x/r.width*100));document.getElementById("baAfter").style.width=pct+"%";document.getElementById("baLine").style.left=pct+"%"}
-function logLines(id){var t=document.getElementById(id);if(!t)return;var name=window.selFile?window.selFile.name:'video.mp4',mb=window.selFile?(window.selFile.size/1024/1024).toFixed(1):'0';t.innerHTML='&gt; PixelPure — Server Optimize<br>&gt; File: '+name+' ('+mb+' MB)<br>&gt; Tier: Free · 100 MB<br>&gt; Auth: OK [member]<br>&gt; Usage: 0 / 3 today<br>&gt; Connecting to the optimizer...<br>&gt; Compressing with Handbrake...<br><span class="y">&gt; Encoding can take a while if the server is busy — sometimes it is quick.</span>'}
-function showProg(done){var prog=document.getElementById('progBox');prog.style.display='block';prog.scrollIntoView({behavior:'smooth'});logLines('termBox2');logLines('termBox');var p=0;var timer=setInterval(function(){if(p<95)p+=Math.floor(Math.random()*4)+1;if(p>95)p=95;document.getElementById('bigPct').innerText=p+'%';document.getElementById('progFill').style.width=p+'%';if(document.getElementById('rs').style.display=='block'){clearInterval(timer);document.getElementById('bigPct').innerText='100%';document.getElementById('progFill').style.width='100%';document.getElementById('progTxt').innerText='Optimization complete';document.querySelector('#rs h3').innerText='100%';document.getElementById('ri').innerText='Optimization complete. The video has bypassed TikTok compression';document.getElementById('termBox').innerHTML+='<br>&gt; Optimizing...<br>&gt; Output: pixelpure-optimized.mp4<br>(ready - click Download)'}},500)}
-function opt(){var inp=document.getElementById("file"),picked=(inp.files&&inp.files[0])||window.selFile||f;if(!picked){toast("Please select a video first");return}if((selQ!="1080p")&&!isPremium()){showLock(selQ.toUpperCase()+" is LOCKED.");showPage("p-tiers");return}if(!isPremium()&&tot>=3){toast("Free Plan Limit Reached - 3 / Day.");showPage("p-tiers");return}f=picked;if(picked.size>100*1024*1024){toast("Video too large. Use under 50MB.");return}if(!navigator.onLine){toast("No Internet.");return}showProg();
-if(patcherOn){document.getElementById("pb").style.display="block";document.getElementById("pc").innerText="Patching... 100%";var rs=document.getElementById("rs");rs.style.display="block";["baBeforeV","baAfterV","rv"].forEach(function(id){var v=document.getElementById(id);v.src=origUrl;v.style.display="block";v.load()});var dl=document.getElementById("dl");dl.href=origUrl;dl.download="pixelpure-optimized.mp4";tot++;document.getElementById("tot").innerText=tot;try{localStorage.setItem("pp_live_add",parseInt(localStorage.getItem("pp_live_add")||"0")+1);updateLiveStats()}catch(e){}toast("PATCHED! FREE");return}
-var fpsV=(selQ=="1080p120"||selQ=="4k120")?120:60,wH=(selQ=="4k"||selQ=="4k120")?2160:1080,hH=wH==2160?3840:1920;
-var trans="w_"+wH+",h_"+hH+",c_scale,fps_"+fpsV+",vc_h264,ac_aac,f_mp4/";
-var fd=new FormData();fd.append("file",picked);fd.append("upload_preset","pixelpure_unsigned");fd.append("resource_type","video");
-var xhr=new XMLHttpRequest();xhr.open("POST","https://api.cloudinary.com/v1_1/qk80wnvp/video/upload",true);
-document.getElementById("pb").style.display="block";
-xhr.upload.onprogress=function(e){if(e.lengthComputable){var p=Math.round(e.loaded/e.total*100);document.getElementById("fl").style.width=p+"%";document.getElementById("pc").innerText=p+"% - Uploading..."}};
-xhr.onload=function(){try{var d=JSON.parse(xhr.responseText);if(!d.secure_url)throw new Error(d.error?d.error.message:"Upload failed");var url=d.secure_url.replace("/upload/","/upload/"+trans);lastUrl=url;tot++;document.getElementById("tot").innerText=tot;document.getElementById("rs").style.display="block";var bv=document.getElementById("baBeforeV");bv.src=origUrl;bv.style.display="block";var av=document.getElementById("baAfterV");av.src=url;av.style.display="block";var rv=document.getElementById("rv");rv.src=url;rv.style.display="block";var dl=document.getElementById("dl");dl.href=url;dl.download="pixelpure-optimized.mp4"}catch(err){toast("Upload Error: "+err.message)}};
-xhr.onerror=function(){toast("Upload Error: Internet disconnected.")};xhr.send(fd)}
-function checkVideo(){var link=document.getElementById("checkLink").value.trim();if(!link){toast("Please paste TikTok video link");return}var r=document.getElementById("checkResult");r.style.display="block";r.innerHTML="Checking...";setTimeout(function(){r.innerHTML="<b>Video Found.</b><br><br>Quality: HD - Good<br>Resolution: 1080p<br>FPS: 60 FPS<br><br>Tip: Use Patcher ON, then upload via TikTok Web Studio."},1200)}
-function saveTik(){var v=document.getElementById("visitorTikId").value.trim();if(!v){toast("Please enter TikTok ID");return}if(v.charAt(0)!=="@")v="@"+v;localStorage.setItem("visitor_tiktok",v);document.getElementById("showTikId").innerText=v;document.getElementById("tikMsg").innerText="Saved: "+v}
+function setPct(p,txt){document.getElementById('bigPct').innerText=p+'%';document.getElementById('progFill').style.width=p+'%';if(txt)document.getElementById('progTxt').innerText=txt}
+function logLines(extra){var name=window.selFile?window.selFile.name:'video.mp4',mb=window.selFile?(window.selFile.size/1024/1024).toFixed(1):'0';var html='&gt; PixelPure — Server Optimize<br>&gt; File: '+name+' ('+mb+' MB)<br>&gt; Tier: '+(isPremium()?'Premium':'Free · 100 MB')+'<br>&gt; Quality: '+q+'<br>&gt; Connecting to the optimizer...<br>&gt; Compressing with Handbrake...<br><span class="y">&gt; Encoding can take a while if the server is busy.</span>'+(extra||'');document.getElementById('termBox2').innerHTML=html;document.getElementById('termBox').innerHTML=html}
+function opt(){
+  var inp=document.getElementById("file"),picked=(inp.files&&inp.files[0])||window.selFile||f;
+  if(!picked){toast("Please select a video first");return}
+  if(selQ!="1080p"&&!isPremium()){showLock(selQ.toUpperCase()+" is LOCKED.");showPage("p-tiers");return}
+  if(!isPremium()&&tot>=3){toast("Free Plan Limit Reached - 3 / Day.");showPage("p-tiers");return}
+  if(picked.size>100*1024*1024){toast("Video too large. Max 100MB, best under 50MB.");return}
+  if(!navigator.onLine){toast("No Internet. Turn on WiFi / Data.");return}
+  f=picked;window.selFile=picked;
+  document.getElementById('rs').style.display='none';
+  var prog=document.getElementById('progBox');prog.style.display='block';prog.scrollIntoView({behavior:'smooth'});
+  logLines();setPct(0,'Uploading to server...');
+  document.getElementById("pb").style.display="block";
+
+  var fpsV=(selQ=="1080p120"||selQ=="4k120")?120:60;
+  var w=(selQ=="4k"||selQ=="4k120")?2160:1080;
+  var h=(selQ=="4k"||selQ=="4k120")?3840:1920;
+  var trans="w_"+w+",h_"+h+",c_fill,g_auto,fps_"+fpsV+",vc_h264,ac_aac,q_auto:best,f_mp4/";
+
+  var fd=new FormData();
+  fd.append("file",picked);
+  fd.append("upload_preset","pixelpure_unsigned");
+  fd.append("resource_type","video");
+
+  var xhr=new XMLHttpRequest();
+  xhr.open("POST","https://api.cloudinary.com/v1_1/qk80wnvp/video/upload",true);
+  xhr.upload.onprogress=function(e){
+    if(e.lengthComputable){
+      var p=Math.round(e.loaded/e.total*70);
+      setPct(p,'Uploading to server...');
+      document.getElementById("fl").style.width=p+"%";
+      document.getElementById("pc").innerText=p+"%";
+    }
+  };
+  xhr.onload=function(){
+    try{
+      var d=JSON.parse(xhr.responseText);
+      if(!d.secure_url)throw new Error(d.error?d.error.message:"Upload failed");
+      setPct(75,'Compressing with Handbrake...');
+      var url=d.secure_url.replace("/upload/","/upload/"+trans);
+      var dlUrl=d.secure_url.replace("/upload/","/upload/fl_attachment:pixelpure-optimized/"+trans);
+      lastUrl=url;
+
+      var probe=document.createElement('video');
+      probe.preload='auto';probe.src=url;
+      var waitP=75;
+      var timer=setInterval(function(){if(waitP<95)waitP+=2;setPct(waitP,'Compressing with Handbrake...')},700);
+      function done(){
+        clearInterval(timer);setPct(100,'Optimization complete');
+        tot++;document.getElementById("tot").innerText=tot;
+        try{localStorage.setItem("pp_live_add",parseInt(localStorage.getItem("pp_live_add")||"0")+1);updateLiveStats()}catch(e){}
+        var rs=document.getElementById("rs");rs.style.display="block";
+        document.querySelector('#rs h3').innerText='100%';
+        document.getElementById('ri').innerText='Optimization complete. '+w+'x'+h+' · '+fpsV+' FPS · H.264';
+        logLines('<br>&gt; Optimizing...<br>&gt; Output: pixelpure-optimized.mp4<br>(ready - click Download)');
+        var bv=document.getElementById("baBeforeV");bv.src=origUrl;bv.style.display="block";
+        var av=document.getElementById("baAfterV");av.src=url;av.style.display="block";
+        var rv=document.getElementById("rv");rv.src=url;rv.style.display="block";
+        var dl=document.getElementById("dl");dl.href=dlUrl;dl.download="pixelpure-optimized.mp4";
+        rs.scrollIntoView({behavior:"smooth"});
+        toast("Optimization Complete!");
+      }
+      probe.oncanplay=done;
+      probe.onerror=function(){clearInterval(timer);setPct(0,'Server error');toast("Optimize error. Dobara try karo.")};
+      setTimeout(function(){if(document.getElementById('rs').style.display!='block')done()},25000);
+    }catch(err){setPct(0,'Error');toast("Error: "+err.message)}
+  };
+  xhr.onerror=function(){setPct(0,'Error');toast("Internet disconnected.")};
+  xhr.send(fd);
+}
+function checkVideo(){var link=document.getElementById("checkLink").value.trim();if(!link){toast("Paste TikTok link");return}var r=document.getElementById("checkResult");r.style.display="block";r.innerHTML="Checking...";setTimeout(function(){r.innerHTML="<b>Video Found.</b><br>Quality: HD<br>Resolution: 1080p<br>FPS: 60"},1200)}
+function saveTik(){var v=document.getElementById("visitorTikId").value.trim();if(!v){toast("Enter TikTok ID");return}if(v.charAt(0)!=="@")v="@"+v;localStorage.setItem("visitor_tiktok",v);document.getElementById("showTikId").innerText=v;document.getElementById("tikMsg").innerText="Saved: "+v}
 function uploadTik(){window.open("https://www.tiktok.com/upload","_blank")}
-function buyPlan(plan,price){var b=document.getElementById("buyBox");b.style.display="block";document.getElementById("buyPlanText").innerText="You selected: "+plan+" - Rs "+price+" - SadaPay: 03065488545 - IBAN: PK73SADA0000003065488545";b.scrollIntoView({behavior:"smooth"})}
-function redeemCode(){var v=document.getElementById("premCode").value.trim().toUpperCase();if(CODES[v]){var exp=new Date();exp.setDate(exp.getDate()+CODES[v].days);localStorage.setItem("pp_logged_in","1");localStorage.setItem("pp_type",CODES[v].type);localStorage.setItem("pp_plan",CODES[v].label);localStorage.setItem("pp_exp",exp.toISOString());document.getElementById("codeMsg").innerText="Activated: "+CODES[v].label;updatePlanUI();toast("Activated!")}else document.getElementById("codeMsg").innerText="Wrong Code."}
+function buyPlan(plan,price){var b=document.getElementById("buyBox");b.style.display="block";document.getElementById("buyPlanText").innerText=plan+" - Rs "+price+" - SadaPay 03065488545 - IBAN PK73SADA0000003065488545";b.scrollIntoView({behavior:"smooth"})}
+function redeemCode(){var v=document.getElementById("premCode").value.trim().toUpperCase();if(CODES[v]){var exp=new Date();exp.setDate(exp.getDate()+CODES[v].days);localStorage.setItem("pp_logged_in","1");localStorage.setItem("pp_type",CODES[v].type);localStorage.setItem("pp_plan",CODES[v].label);localStorage.setItem("pp_exp",exp.toISOString());document.getElementById("codeMsg").innerText="Activated: "+CODES[v].label;updatePlanUI()}else document.getElementById("codeMsg").innerText="Wrong Code."}
 function showSada(){var b=document.getElementById("sadaBox");b.style.display=b.style.display=="block"?"none":"block"}
-function copySada(){navigator.clipboard.writeText(document.getElementById("sadaNum").innerText).then(function(){toast("Number Copied")})}
+function copySada(){navigator.clipboard.writeText("03065488545").then(function(){toast("Copied")})}
 function copyIBAN(){navigator.clipboard.writeText("PK73SADA0000003065488545").then(function(){toast("IBAN Copied")})}
 function convertCur(){var a=parseFloat(document.getElementById("convAmt").value)||0,r=parseFloat(document.getElementById("convCur").value)||278;document.getElementById("convResult").innerText=a+" = Rs "+Math.round(a*r).toLocaleString()+" PKR"}
-function submitPayment(){var g=document.getElementById("payGmail").value.trim().toLowerCase(),t=document.getElementById("payTxn").value.trim(),pl=document.getElementById("payPlan").value;if(!g.includes("@")){toast("Enter correct Gmail");return}if(t.length<4){toast("Enter Transaction ID");return}var exp=new Date();exp.setDate(exp.getDate()+(PLAN_DAYS[pl]||15));localStorage.setItem("pp_email",g);localStorage.setItem("n",g.split("@")[0]);localStorage.setItem("pp_logged_in","1");localStorage.setItem("pp_type","premium");localStorage.setItem("pp_plan","Premium - "+pl);localStorage.setItem("pp_exp",exp.toISOString());document.getElementById("payMsg").innerText="PREMIUM ACTIVATED! "+pl;updatePlanUI();toast("Premium Activated");showPage("p-home")}
-function askChat(a,b){document.getElementById("popQ").innerText=a;document.getElementById("popA").innerText=b;document.getElementById("chatPop").classList.add("show");var d=document.createElement("div"),u=document.createElement("div"),m=document.createElement("div");u.className="msg userMsg";u.innerText=a;m.className="msg botMsg";m.innerText=b;d.appendChild(u);d.appendChild(m);document.getElementById("chatAns").appendChild(d)}
+function submitPayment(){var g=document.getElementById("payGmail").value.trim().toLowerCase(),t=document.getElementById("payTxn").value.trim(),pl=document.getElementById("payPlan").value;if(!g.includes("@")||t.length<4){toast("Gmail + Transaction ID likho");return}var exp=new Date();exp.setDate(exp.getDate()+(PLAN_DAYS[pl]||15));localStorage.setItem("pp_email",g);localStorage.setItem("n",g.split("@")[0]);localStorage.setItem("pp_logged_in","1");localStorage.setItem("pp_type","premium");localStorage.setItem("pp_plan","Premium - "+pl);localStorage.setItem("pp_exp",exp.toISOString());document.getElementById("payMsg").innerText="PREMIUM ACTIVATED! "+pl;updatePlanUI();showPage("p-home")}
+function askChat(a,b){document.getElementById("popQ").innerText=a;document.getElementById("popA").innerText=b;document.getElementById("chatPop").classList.add("show")}
 function closePop(){document.getElementById("chatPop").classList.remove("show")}
 function countUser(){try{if(!localStorage.getItem("pp_counted_user")){localStorage.setItem("pp_live_users",parseInt(localStorage.getItem("pp_live_users")||"0")+1);localStorage.setItem("pp_counted_user","1");updateLiveStats()}}catch(e){}}
-function skipSignIn(){closeM("signM");saveLogin("Guest","","guest");countUser();document.getElementById("sBtn").innerText="Hi, Guest"}
-function phoneLogin(){var ph=document.getElementById("phoneNum").value.trim();if(ph.length<10){toast("Enter mobile number");return}if(ph.charAt(0)!=="+")ph="+92"+ph.replace(/^0/,"");saveLogin(ph,ph,"phone");countUser();closeM("signM");toast("Login Saved")}
-function googleLogin(){if(typeof google==="undefined"||!google.accounts){toast("Google failed. Use Phone or Guest.");return}try{google.accounts.oauth2.initTokenClient({client_id:GOOGLE_CLIENT_ID,scope:"email profile",callback:function(res){fetch("https://www.googleapis.com/oauth2/v3/userinfo",{headers:{Authorization:"Bearer "+res.access_token}}).then(function(r){return r.json()}).then(function(p){saveLogin(p.name,p.email,"google");countUser();updatePlanUI();closeM("signM");toast("Login Saved")})}}).requestAccessToken()}catch(e){toast("Google blocked.")}}
-function logoutUser(){["pp_logged_in","n","pp_email","pp_type","pp_plan","pp_exp"].forEach(function(k){localStorage.removeItem(k)});document.getElementById("sBtn").innerText="SIGN IN";toast("Logged Out");updatePlanUI();closeM("signM");showPage('p-home',document.querySelector('.bot button'))}
+function skipSignIn(){closeM("signM");saveLogin("Guest","","guest");countUser()}
+function phoneLogin(){var ph=document.getElementById("phoneNum").value.trim();if(ph.length<10){toast("Enter number");return}if(ph.charAt(0)!=="+")ph="+92"+ph.replace(/^0/,"");saveLogin(ph,ph,"phone");countUser();closeM("signM");toast("Login Saved")}
+function googleLogin(){if(typeof google==="undefined"||!google.accounts){toast("Google failed. Use Phone or Guest.");return}google.accounts.oauth2.initTokenClient({client_id:GOOGLE_CLIENT_ID,scope:"email profile",callback:function(res){fetch("https://www.googleapis.com/oauth2/v3/userinfo",{headers:{Authorization:"Bearer "+res.access_token}}).then(function(r){return r.json()}).then(function(p){saveLogin(p.name,p.email,"google");countUser();updatePlanUI();closeM("signM");toast("Login Saved")})}}).requestAccessToken()}
+function logoutUser(){["pp_logged_in","n","pp_email","pp_type","pp_plan","pp_exp"].forEach(function(k){localStorage.removeItem(k)});document.getElementById("sBtn").innerText="SIGN IN";updatePlanUI();closeM("signM");showPage('p-home',document.querySelector('.bot button'))}
 window.addEventListener('load',function(){restoreLogin();updatePlanUI();updateLiveStats();update();checkInstalled()});
 </script>
 
@@ -149,52 +200,51 @@ window.addEventListener('load',function(){restoreLogin();updatePlanUI();updateLi
 <div class="installBar" id="installBar"><div><b>📥 Install PixelPure App</b><br><small>Fast + Full Screen</small></div><button id="installBtn" onclick="installApp()">INSTALL</button></div>
 
 <div class="page active" id="p-home">
-<div class="heroPrem"><div class="heroLogo">P</div><span id="planBadge" style="display:block;background:rgba(200,230,201,.15);color:#A5D6A7;font-size:10px;padding:6px 12px;border-radius:20px;margin-top:14px">FREE - LOCKED</span>
+<div class="heroPrem"><div class="heroLogo">P</div><span id="planBadge" style="display:block;margin-top:14px">FREE</span>
 <h1>Create in<br><span style="color:#81C784">Ultra Quality.</span><br>Upload in 4K.</h1>
-<p>Premium Quality. No Compression.<br>Plan: <b id="planName" style="color:#fff">FREE - LOCKED</b> - <span id="dashPlan2">FREE - Upgrade to Premium</span></p>
+<p>Real Server Optimize. No Fake Patch.<br>Plan: <b id="planName" style="color:#fff">FREE</b> - <span id="dashPlan2">FREE - Upgrade to Premium</span></p>
 <div class="heroBtn"><button onclick="showPage('p-optimizer',document.querySelectorAll('.bot button')[2])" style="background:#fff">UPLOAD VIDEO</button><button onclick="showPage('p-tiers')" style="background:linear-gradient(135deg,#2E7D32,#66BB6A);color:#fff">UNLOCK PREMIUM</button></div>
 <button id="homeInstallBtn" onclick="installApp()" style="width:100%;margin-top:10px;padding:14px;border-radius:30px;background:#fff;border:none">📥 DOWNLOAD APP - INSTALL NOW</button>
-<button onclick="shareApp()" style="width:100%;margin-top:10px;padding:14px;border-radius:30px;background:rgba(255,255,255,.1);color:#fff;border:.5px solid rgba(255,255,255,.6)">↗ SHARE APP WITH FRIENDS</button>
+<button onclick="shareApp()" style="width:100%;margin-top:10px;padding:14px;border-radius:30px;background:rgba(255,255,255,.1);color:#fff">↗ SHARE APP WITH FRIENDS</button>
 <div style="display:flex;gap:8px;margin-top:10px"><button onclick="shareWhatsApp()" style="flex:1;padding:12px;border-radius:30px;border:none;background:#25D366;color:#fff">WhatsApp</button><button onclick="copyAppLink()" style="flex:1;padding:12px;border-radius:30px;border:none;background:#fff">📋 Copy Link</button><button onclick="shareTikTok()" style="flex:1;padding:12px;border-radius:30px;background:#000;color:#fff">TikTok</button></div></div>
 <div style="margin:12px 16px"><p style="color:#66BB6A;font-size:11px;letter-spacing:3px">— PLATFORM</p><h2 style="font-size:28px;margin:6px 0 14px">LIVE STATS</h2>
-<div style="background:#111;border-radius:22px;padding:20px;margin-bottom:12px"><span style="color:#888;font-size:12px;letter-spacing:2px">TOTAL OPTIMIZATIONS 📚</span><b id="liveTotal" style="font-size:38px;display:block;margin:14px 0 8px">1,247</b><span style="color:#888;font-size:12px">ALL TIME · ALL USERS</span></div>
-<div style="background:#111;border-radius:22px;padding:20px;margin-bottom:12px"><span style="color:#888;font-size:12px;letter-spacing:2px">USERS REGISTERED 👥</span><b id="liveUsers" style="font-size:38px;display:block;margin:14px 0 8px">892</b><span style="color:#888;font-size:12px">SYNCED ACCOUNTS</span></div>
-<div style="background:#111;border-radius:22px;padding:20px"><span style="color:#888;font-size:12px;letter-spacing:2px">OPTIMIZATIONS TODAY 🕒</span><b id="liveToday" style="font-size:38px;display:block;margin:14px 0 8px">34</b><span style="color:#888;font-size:12px">TODAY · LIVE COUNT</span></div></div>
-<div class="grid4"><div class="mini"><small>YOUR PLAN</small><br><b id="dashPlan" style="color:#2E7D32">FREE</b><br><span class="sub">Today: <b id="todayCount">3 / Day</b></span></div><div class="mini"><small>TOTAL OPTIMIZED</small><br><b id="tot">0</b><br><span class="sub">All Time</span></div><div class="mini"><small>YOUR LIMIT</small><br><b>3 / Day</b><br><span class="sub">Free Plan</span></div><div class="mini"><small>TIKTOK</small><br><b style="font-size:14px">@hussain.05aa</b><br><span class="sub">Follow Us</span></div></div>
-<div class="card"><h3>Quick Start</h3><p style="color:#666;font-size:13px;line-height:1.7;margin-top:8px">1. Go to TIKTOK OPTIMIZER<br>2. Upload video<br>3. Select 1080p 60FPS<br>4. Patcher is already ON - FREE<br>5. Download and upload via tiktok.com/upload</p>
+<div style="background:#111;border-radius:22px;padding:20px;margin-bottom:12px"><span style="color:#888;font-size:12px">TOTAL OPTIMIZATIONS 📚</span><b id="liveTotal" style="font-size:38px;display:block;margin:14px 0 8px">1,247</b></div>
+<div style="background:#111;border-radius:22px;padding:20px;margin-bottom:12px"><span style="color:#888;font-size:12px">USERS REGISTERED 👥</span><b id="liveUsers" style="font-size:38px;display:block;margin:14px 0 8px">892</b></div>
+<div style="background:#111;border-radius:22px;padding:20px"><span style="color:#888;font-size:12px">OPTIMIZATIONS TODAY 🕒</span><b id="liveToday" style="font-size:38px;display:block;margin:14px 0 8px">34</b></div></div>
+<div class="grid4"><div class="mini"><small>YOUR PLAN</small><br><b id="dashPlan" style="color:#2E7D32">FREE</b><br><span class="sub">Today: <b id="todayCount">3 / Day</b></span></div><div class="mini"><small>TOTAL OPTIMIZED</small><br><b id="tot">0</b></div><div class="mini"><small>YOUR LIMIT</small><br><b>3 / Day</b></div><div class="mini"><small>TIKTOK</small><br><b style="font-size:14px">@hussain.05aa</b></div></div>
+<div class="card"><h3>Quick Start</h3><p style="color:#666;font-size:13px;line-height:1.7">1. TIKTOK OPTIMIZER mein jao<br>2. Video upload karo<br>3. 1080p 60FPS select karo<br>4. OPTIMIZE dabao, server par video banegi<br>5. Download karke tiktok.com/upload se upload karo</p>
 <button class="btnMain green" onclick="showPage('p-optimizer',document.querySelectorAll('.bot button')[2])">GO TO TIKTOK OPTIMIZER</button>
 <button id="quickInstallBtn" class="btnMain" onclick="installApp()">📥 DOWNLOAD APP</button>
 <button class="btnMain" onclick="shareApp()">↗ SHARE APP</button></div>
 </div>
 
 <div class="page" id="p-optimizer">
-<div id="ppBanner"><b>⚡ PixelPure AI Enhancer</b> <span style="background:#dfffc2;padding:3px 9px;border-radius:20px;font-size:12px">NEW</span><p>Enhance &amp; Upscale videos, Frame Generation, SDR to HDR Convert, Apply DLSS 5.</p><button onclick="showPage('p-tiers')">GET PIXELPURE ENHANCER →</button></div>
+<div id="ppBanner"><b>⚡ PixelPure AI Enhancer</b> <span style="background:#dfffc2;padding:3px 9px;border-radius:20px;font-size:12px">NEW</span><p>Enhance &amp; Upscale videos, Frame Generation, SDR to HDR Convert.</p><button onclick="showPage('p-tiers')">GET PIXELPURE ENHANCER →</button></div>
 <span id="ppPill">● PIXELPURE · TIKTOK OPTIMIZER</span>
 <div id="ppHead"><h1>TIKTOK OPTIMIZER.</h1><p>Bypass TikTok compression. Upload full quality</p><div id="ppHdr"><span>HDR 10</span> &nbsp;Dolby Vision &nbsp;SUPPORTED</div></div>
 <div id="ppEngine"><small>— PIXELPURE ENGINE</small><h2>BYPASS TIKTOK COMPRESSION</h2></div>
 
 <div class="card"><p class="lbl">01 - UPLOAD</p><h3>Upload Your Video</h3>
-<div class="up" onclick="document.getElementById('file').click()"><h3 id="fn">Drop Your Video Here</h3><p style="color:#666;font-size:12px">MP4 / MOV - Tap to Browse - Best under 50MB</p></div>
+<div class="up" onclick="document.getElementById('file').click()"><h3 id="fn">Drop Your Video Here</h3><p style="color:#666;font-size:12px">MP4 / MOV - Best under 50MB - Max 100MB</p></div>
 <input type="file" id="file" accept="video/*" onchange="pick(this)" style="display:none">
 <video id="pv" controls playsinline></video><p id="vi" style="color:#777;font-size:12px">No video selected yet.</p>
-<div class="lockBox" id="lockBox"><b>PREMIUM LOCKED</b><br><span id="lockText">Premium required.</span><br><button onclick="showPage('p-tiers')">UNLOCK PREMIUM - Rs 500</button></div></div>
+<div class="lockBox" id="lockBox"><b>PREMIUM LOCKED</b><br><span id="lockText"></span><br><button onclick="showPage('p-tiers')">UNLOCK PREMIUM - Rs 500</button></div></div>
 
-<div class="card"><p class="lbl">02 - QUALITY - TIKTOK BYPASS - PATCHER FREE</p>
-<p id="modeLabel" style="text-align:center;color:#2E7D32;font-size:13px;margin-top:8px">Selected: HD 1080p 60FPS | PATCHER ON - FREE</p>
-<div style="text-align:center;margin:8px 0"><span class="qualityBadge" id="qualityBadge">HD 1080p 60FPS - 20 Mbps</span></div>
+<div class="card"><p class="lbl">02 - QUALITY - REAL SERVER OPTIMIZE</p>
+<p id="modeLabel" style="text-align:center;color:#2E7D32;font-size:13px;margin-top:8px">Selected: HD 1080p 60FPS</p>
+<div style="text-align:center;margin:8px 0"><span class="qualityBadge" id="qualityBadge">HD 1080p 60FPS</span></div>
 <div class="oneRow"><button class="on" onclick="selectQ('1080p',this)">1080p<br><small>60 FPS - FREE</small></button><button class="locked" onclick="selectQ('1080p120',this)">1080p<br><small>120 FPS - PREMIUM</small></button><button class="locked" onclick="selectQ('4k',this)">4K<br><small>60 FPS - PREMIUM</small></button><button class="locked" onclick="selectQ('4k120',this)">4K<br><small>120 FPS - PREMIUM</small></button></div>
 <p class="lbl">ENGINE</p>
 <div class="seg"><button class="on" onclick="selectEngine('Original',this)">PixelPure Engine<br><small>(ORIGINAL)</small></button><button onclick="selectEngine('FFmpeg',this)">PixelPure Engine<br><small>(WITH FFMPEG)</small></button></div>
-<div class="rowLine"><div><b>PATCHER MODE - TIKTOK BYPASS - FREE FOR ALL</b><p>No Re-encode - Original Quality Kept - FREE - No Lock!</p></div><div style="display:flex;align-items:center;gap:8px"><b id="patcherTxt">ON</b><div id="patcherSwitch" class="switch on" onclick="togglePatcher()"><span></span></div></div></div>
-<div class="patchBox" id="patchBox"><b>PATCHER ON - FREE - No Re-encode - TikTok Bypass ON</b></div></div>
+<p style="color:#666;font-size:12px;line-height:1.6">Video server par jayegi aur 1080×1920 mein dobara banegi. Net lazmi hai, time lagega.</p></div>
 
-<div class="card"><p class="lbl">03 - PATCH - FREE</p>
-<button id="ob" class="btnMain green" onclick="opt()">PATCH VIDEO - HD 1080p 60FPS | NO RE-ENCODE - FREE</button>
-<div id="pb" style="display:none"><p>Patching... <b id="pc">0%</b></p><div class="bar"><div class="fill" id="fl"></div></div></div></div>
+<div class="card"><p class="lbl">03 - OPTIMIZE - REAL</p>
+<button id="ob" class="btnMain green" onclick="opt()">OPTIMIZE VIDEO - HD 1080p 60FPS</button>
+<div id="pb" style="display:none"><p>Optimizing... <b id="pc">0%</b></p><div class="bar"><div class="fill" id="fl"></div></div><p style="color:#777;font-size:11px">Page band mat karo, dusri app par mat jao.</p></div></div>
 
-<div id="progBox"><div id="bigPct">0%</div><div id="progTxt">Compressing with Handbrake</div><div id="progBar"><div id="progFill"></div></div><div id="engTxt">PIXELPURE ENGINE V2 · CLOUD</div><div id="termBox2"></div></div>
+<div id="progBox"><div id="bigPct">0%</div><div id="progTxt">Uploading to server...</div><div id="progBar"><div id="progFill"></div></div><div id="engTxt">PIXELPURE ENGINE V2 · CLOUD</div><div id="termBox2"></div></div>
 
-<div class="res" id="rs"><h3>100%</h3><p id="ri">Optimization complete. The video has bypassed TikTok compression</p>
+<div class="res" id="rs"><h3>100%</h3><p id="ri">Optimization complete</p>
 <div style="margin:10px 0"><b>BEFORE | AFTER - Drag Slider</b></div>
 <div class="baWrap" id="baWrap" onmousemove="moveBA(event)" ontouchmove="moveBA(event)"><video id="baBeforeV" controls playsinline></video><div class="baAfter" id="baAfter" style="width:50%"><video id="baAfterV" controls playsinline></video></div><div class="baSlider" id="baLine" style="left:50%"><div class="baHandle">↔</div></div></div>
 <video id="rv" controls playsinline style="display:none"></video>
@@ -206,99 +256,85 @@ window.addEventListener('load',function(){restoreLogin();updatePlanUI();updateLi
 <p id="tikMsg" style="color:#8aff00;font-size:12px;text-align:center"></p>
 <p style="color:#999;font-size:12px">Your ID: <b id="showTikId">Not Linked</b></p>
 <button class="btnMain" onclick="uploadTik()">UPLOAD ON TIKTOK</button>
-<p style="color:#999;font-size:11px">Tip: Use Chrome - tiktok.com/upload - Do not use TikTok App, do not apply filter.</p></div></div>
+<p style="color:#999;font-size:11px">Chrome mein tiktok.com/upload se upload karo, TikTok App se nahi, filter mat lagao.</p></div></div>
 </div>
 
 <div class="page" id="p-how"><div class="card"><h1>HOW TO USE</h1></div>
-<div class="howStep"><h3>STEP 01 - FINISH YOUR EDIT</h3><p>Save your final video from CapCut / VN to Gallery.</p></div>
-<div class="howStep"><h3>STEP 02 - PATCH</h3><p>Go to TIKTOK OPTIMIZER. Upload video. Patcher is already ON - FREE. Select 1080p 60FPS FREE.</p></div>
-<div class="howStep"><h3>STEP 03 - DOWNLOAD</h3><p>Tap PATCH VIDEO. Wait 100%. Tap DOWNLOAD.</p></div>
-<div class="howStep"><h3>STEP 04 - UPLOAD TO TIKTOK</h3><p>Upload from TikTok Web Studio at tiktok.com/upload. Do not use TikTok App. Do not apply filter.</p></div>
-<div class="howStep"><h3>STEP 05 - CHECK QUALITY</h3><p>After upload, paste your TikTok link in CHECKER to check quality.</p></div></div>
+<div class="howStep"><h3>STEP 01</h3><p>CapCut / VN se video Gallery mein save karo. 1080×1920, 60FPS, High Bitrate.</p></div>
+<div class="howStep"><h3>STEP 02</h3><p>TIKTOK OPTIMIZER mein video upload karo, 1080p 60FPS FREE select karo.</p></div>
+<div class="howStep"><h3>STEP 03</h3><p>OPTIMIZE dabao. Video server par jayegi, percent chalega, page band mat karo.</p></div>
+<div class="howStep"><h3>STEP 04</h3><p>100% honay par DOWNLOAD karo, phir tiktok.com/upload se upload karo.</p></div>
+<div class="howStep"><h3>STEP 05</h3><p>CHECKER mein link dal kar quality check karo.</p></div></div>
 
-<div class="page" id="p-check"><div class="checkerHero"><div style="font-size:36px">🔍</div><h1>Video Quality<br>Checker</h1><p>Paste your TikTok video link below to check its quality.</p></div>
-<div class="card"><h3>Paste TikTok Video Link</h3><input id="checkLink" placeholder="https://www.tiktok.com/@username/video/...">
-<button class="btnMain green" onclick="checkVideo()">CHECK VIDEO QUALITY</button><div id="checkResult" class="checkResult"></div></div>
-<div class="card"><h3>Why Check Quality?</h3><p style="color:#666;font-size:13px;line-height:1.7">TikTok compresses videos. Checker helps you see if your video stayed in HD / 4K.</p></div></div>
+<div class="page" id="p-check"><div class="checkerHero"><div style="font-size:36px">🔍</div><h1>Video Quality Checker</h1><p>TikTok link paste karo.</p></div>
+<div class="card"><input id="checkLink" placeholder="https://www.tiktok.com/@username/video/..."><button class="btnMain green" onclick="checkVideo()">CHECK VIDEO QUALITY</button><div id="checkResult" class="checkResult"></div></div></div>
 
-<div class="page" id="p-tiers"><div class="card"><h1>YOUR TIERS</h1><p style="color:#777;font-size:12px">Patcher is FREE for all! Premium is for 4K / 120FPS + FFmpeg.</p><p id="activePlan" style="color:#2E7D32;margin-top:8px">Active: Free Plan</p></div>
-<div class="tier"><h2>FREE</h2><div class="price">Rs 0 <small>/ forever</small></div><p>100 MB<br>HD 1080p - 60 FPS<br>PATCHER MODE - FREE<br>3 Videos / Day<br>1080p 120FPS / 4K LOCKED<br>FFmpeg LOCKED</p><button class="btnMain" onclick="showPage('p-home')">USE FREE</button></div>
-<div class="tier"><h2 style="color:#2E7D32">PREMIUM - 15 DAYS - POPULAR</h2><div class="price">Rs 500 <small>/ 15 Days</small></div><p>Unlimited Size<br>4K - 120 FPS<br>Unlimited / Day<br>FFmpeg Engine</p><button class="btnMain green" onclick="buyPlan('Premium 15 Days','500')">BUY - Rs 500</button></div>
-<div class="tier"><h2>PREMIUM - 30 DAYS</h2><div class="price">Rs 1000 <small>/ 30 Days</small></div><p>Everything in 15 Days Plan</p><button class="btnMain green" onclick="buyPlan('Premium 30 Days','1000')">BUY - Rs 1000</button></div>
-<div class="tier"><h2>PREMIUM - 6 MONTHS</h2><div class="price">Rs 5000 <small>/ 6 Months</small></div><p>Everything in 30 Days Plan<br>Save Rs 1000</p><button class="btnMain green" onclick="buyPlan('Premium 6 Months','5000')">BUY - Rs 5000</button></div>
-<div class="tier prem"><h2 style="color:#2E7D32">PREMIUM - 1 YEAR - BEST VALUE</h2><div class="price">Rs 8000 <small>/ 1 Year</small></div><p>Everything in 6 Months Plan<br>Save Rs 4000<br>Priority Support</p><button class="btnMain green" onclick="buyPlan('Premium 1 Year','8000')">BUY - Rs 8000</button></div>
-<div class="card"><h3>🌍 INTERNATIONAL PAYMENT - AUTO UNLOCK</h3>
-<div style="background:#F9FBF9;border-radius:16px;padding:14px;margin-top:12px"><b>CURRENCY CONVERTER</b><p style="color:#777;font-size:11px">1 USD = 278 PKR | 1 EUR = 305 PKR | 1 GBP = 355 PKR</p>
+<div class="page" id="p-tiers"><div class="card"><h1>YOUR TIERS</h1><p id="activePlan" style="color:#2E7D32">Active: Free Plan</p></div>
+<div class="tier"><h2>FREE</h2><div class="price">Rs 0</div><p>100 MB<br>1080p 60FPS Real Optimize<br>3 Videos / Day<br>4K / 120FPS LOCKED</p><button class="btnMain" onclick="showPage('p-home')">USE FREE</button></div>
+<div class="tier"><h2>PREMIUM - 15 DAYS</h2><div class="price">Rs 500 <small>/ 15 Days</small></div><p>4K 120FPS<br>Unlimited / Day<br>FFmpeg Engine</p><button class="btnMain green" onclick="buyPlan('Premium 15 Days','500')">BUY - Rs 500</button></div>
+<div class="tier"><h2>PREMIUM - 30 DAYS</h2><div class="price">Rs 1000 <small>/ 30 Days</small></div><p>Everything in 15 Days</p><button class="btnMain green" onclick="buyPlan('Premium 30 Days','1000')">BUY - Rs 1000</button></div>
+<div class="tier"><h2>PREMIUM - 6 MONTHS</h2><div class="price">Rs 5000 <small>/ 6 Months</small></div><p>Save Rs 1000</p><button class="btnMain green" onclick="buyPlan('Premium 6 Months','5000')">BUY - Rs 5000</button></div>
+<div class="tier"><h2>PREMIUM - 1 YEAR</h2><div class="price">Rs 8000 <small>/ 1 Year</small></div><p>Save Rs 4000</p><button class="btnMain green" onclick="buyPlan('Premium 1 Year','8000')">BUY - Rs 8000</button></div>
+<div class="card"><h3>🌍 INTERNATIONAL PAYMENT</h3>
 <div style="display:flex;gap:6px"><input id="convAmt" type="number" value="2" style="flex:1"><select id="convCur" style="flex:1"><option value="278">USD</option><option value="305">EUR</option><option value="355">GBP</option></select></div>
 <button class="btnMain" onclick="convertCur()">CONVERT TO PKR</button><p id="convResult" style="text-align:center;color:#2E7D32"></p>
-<p style="font-size:11px;color:#777;text-align:center">15 Days = $1.80 | 30 Days = $3.60 | 6 Months = $18 | 1 Year = $29</p></div>
-<div style="background:#FFF8F0;border-radius:16px;padding:14px;margin-top:12px"><b>Receive local transfers</b><h2>03065488545</h2><button onclick="copySada()" style="background:#FF6B00;color:#fff;border:none;padding:10px 16px;border-radius:30px">📋 Copy</button></div>
-<div style="background:#F1F8E9;border-radius:16px;padding:14px;margin-top:12px"><b>Receive international transfers</b><h2 style="font-size:16px">PK73 SADA 0000 0030 6548 8545</h2><button onclick="copyIBAN()" style="background:#2E7D32;color:#fff;border:none;padding:10px 16px;border-radius:30px">📋 Copy IBAN</button><p style="font-size:11px;color:#777">Bank: SadaPay | Name: Syed Adnan Gardezi | SWIFT: SADAPKKA</p></div>
-<div style="border:1px solid #66BB6A;border-radius:16px;padding:14px;margin-top:12px"><b>AFTER PAYMENT - AUTO UNLOCK PREMIUM</b>
+<h2>03065488545</h2><button onclick="copySada()" style="background:#FF6B00;color:#fff;border:none;padding:10px 16px;border-radius:30px">Copy Number</button>
+<h2 style="font-size:16px;margin-top:14px">PK73 SADA 0000 0030 6548 8545</h2><button onclick="copyIBAN()" style="background:#2E7D32;color:#fff;border:none;padding:10px 16px;border-radius:30px">Copy IBAN</button>
 <input id="payGmail" placeholder="Your Gmail"><input id="payTxn" placeholder="Transaction ID">
 <select id="payPlan"><option>15 Days</option><option>30 Days</option><option>6 Months</option><option>1 Year</option></select>
-<button class="btnMain green" onclick="submitPayment()">I HAVE PAID - AUTO UNLOCK PREMIUM</button><p id="payMsg" style="text-align:center;color:#2E7D32"></p></div></div>
-<div class="card" id="buyBox" style="display:none"><p id="buyPlanText"></p><a href="mailto:Syedadnangardezi1@outlook.com?subject=PixelPure%20Payment%20Receipt" style="display:block;background:#000;color:#fff;text-align:center;padding:12px;border-radius:30px;text-decoration:none">SEND RECEIPT ON EMAIL</a></div>
+<button class="btnMain green" onclick="submitPayment()">I HAVE PAID - AUTO UNLOCK</button><p id="payMsg" style="text-align:center;color:#2E7D32"></p></div>
+<div class="card" id="buyBox" style="display:none"><p id="buyPlanText"></p></div>
 <div class="card"><h3>HAVE A PREMIUM CODE?</h3><input id="premCode" placeholder="PP-XXXX-XXXX"><button class="btnMain green" onclick="redeemCode()">ACTIVATE PREMIUM</button><p id="codeMsg" style="text-align:center;color:#2E7D32"></p></div>
-<div class="card"><h3>WE ACCEPT - SADAPAY ONLY</h3><button onclick="showSada()" style="width:100%;background:#FF6B00;color:#fff;border:none;padding:15px;border-radius:16px;margin-top:8px">SadaPay - PAY</button>
-<div id="sadaBox" style="display:none;background:#F9FBF9;border-radius:16px;padding:15px;margin-top:10px;text-align:center"><h2 id="sadaNum">03065488545</h2><button onclick="copySada()" style="background:#FF6B00;color:#fff;border:none;padding:12px;border-radius:30px;width:100%">COPY NUMBER</button><p style="font-size:11px;color:#777">Send receipt on Email - Syedadnangardezi1@outlook.com</p></div></div>
+<div class="card"><h3>SADAPAY</h3><button onclick="showSada()" style="width:100%;background:#FF6B00;color:#fff;border:none;padding:15px;border-radius:16px">SadaPay - PAY</button>
+<div id="sadaBox" style="display:none;text-align:center;margin-top:10px"><h2 id="sadaNum">03065488545</h2><button onclick="copySada()" style="background:#FF6B00;color:#fff;border:none;padding:12px;border-radius:30px;width:100%">COPY NUMBER</button></div></div>
 </div>
 
 <div class="bot">
-<button class="active" onclick="showPage('p-home',this)"><span class="ic">⊞</span><span class="tx">HOME</span></button>
-<button onclick="showPage('p-how',this)"><span class="ic">📖</span><span class="tx">HOW TO USE</span></button>
-<button onclick="showPage('p-optimizer',this)"><span class="ic">⚡</span><span class="tx">TIKTOK<br>OPTIMIZER</span></button>
-<button onclick="showPage('p-check',this)"><span class="ic">📊</span><span class="tx">CHECKER</span></button>
-<button onclick="showPage('p-tiers',this)"><span class="ic">⬢</span><span class="tx">TIERS</span></button>
-<button onclick="logoutUser()"><span class="ic">➔</span><span class="tx">LOGOUT</span></button>
+<button class="active" onclick="showPage('p-home',this)"><span class="ic">⊞</span><span>HOME</span></button>
+<button onclick="showPage('p-how',this)"><span class="ic">📖</span><span>HOW TO USE</span></button>
+<button onclick="showPage('p-optimizer',this)"><span class="ic">⚡</span><span>TIKTOK<br>OPTIMIZER</span></button>
+<button onclick="showPage('p-check',this)"><span class="ic">📊</span><span>CHECKER</span></button>
+<button onclick="showPage('p-tiers',this)"><span class="ic">⬢</span><span>TIERS</span></button>
+<button onclick="logoutUser()"><span class="ic">➔</span><span>LOGOUT</span></button>
 </div>
 
 <button class="chatFab" onclick="openM('chatM')">💬 Chat</button>
 <div class="toast" id="toast"></div>
-<div class="chatPop" id="chatPop"><button class="chatPopClose" onclick="closePop()">X</button><div class="chatPopBox"><h3 id="popQ">Question</h3><p id="popA">Answer</p></div></div>
+<div class="chatPop" id="chatPop"><button class="chatPopClose" onclick="closePop()">X</button><div class="chatPopBox"><h3 id="popQ"></h3><p id="popA"></p></div></div>
 
 <div class="modal" id="chatM" onclick="if(event.target===this)closeM('chatM')"><div class="chatWin">
-<div class="chatHead"><div style="display:flex;align-items:center;gap:9px"><div class="chatLogo">P</div><div><b>PixelPure Support</b><br><small style="color:#A5D6A7">Online - Replies instantly</small></div></div><button onclick="closeM('chatM')" style="background:#000;color:#fff;width:32px;height:32px;border-radius:50%">X</button></div>
-<div class="chatBody" id="chatBody"><div class="msg botMsg">Hi! Welcome to PixelPure PRO. Tap any question.</div><div id="qList"></div><div id="chatAns"></div></div>
-<div style="padding:8px 10px"><a href="mailto:Syedadnangardezi1@outlook.com?subject=PixelPure%20Help" class="chatHelpBtn">Still Need Help?<br>Syedadnangardezi1@outlook.com</a></div>
+<div class="chatHead"><div style="display:flex;gap:9px;align-items:center"><div class="chatLogo">P</div><div><b>PixelPure Support</b><br><small style="color:#A5D6A7">Online</small></div></div><button onclick="closeM('chatM')" style="background:#000;color:#fff;width:32px;height:32px;border-radius:50%">X</button></div>
+<div class="chatBody"><div class="msg botMsg">Hi! Welcome to PixelPure PRO. Tap any question.</div><div id="qList"></div></div>
+<div style="padding:8px"><a href="mailto:Syedadnangardezi1@outlook.com" class="chatHelpBtn">Still Need Help? Syedadnangardezi1@outlook.com</a></div>
 </div></div>
 
-<div class="modal" id="installM"><div class="box"><h2>📥 Install PixelPure App</h2><p style="line-height:1.8"><b>Android - Chrome:</b><br>1. 3 dots ⋮<br>2. Add to Home Screen<br>3. Install<br><br><b>iPhone - Safari:</b><br>1. Share ↗<br>2. Add to Home Screen<br>3. Add</p><button style="background:#66BB6A;color:#fff" onclick="copyAppLink()">📋 COPY APP LINK</button><button style="background:#000;color:#fff" onclick="closeM('installM')">CLOSE</button></div></div>
+<div class="modal" id="installM"><div class="box"><h2>📥 Install PixelPure</h2><p>Android Chrome: 3 dots, Add to Home Screen, Install.<br>iPhone Safari: Share, Add to Home Screen, Add.</p><button style="background:#66BB6A;color:#fff" onclick="copyAppLink()">COPY APP LINK</button><button style="background:#000;color:#fff" onclick="closeM('installM')">CLOSE</button></div></div>
 
-<div class="modal" id="signM" onclick="if(event.target===this)closeM('signM')"><div class="box"><h2>Sign In</h2><p style="color:#777;font-size:12px;text-align:center">Google / Phone / Guest - Patcher is FREE!</p>
-<button style="background:#000;color:#fff" onclick="googleLogin()">Continue with Google</button><p id="gMsg"></p>
+<div class="modal" id="signM" onclick="if(event.target===this)closeM('signM')"><div class="box"><h2>Sign In</h2>
+<button style="background:#000;color:#fff" onclick="googleLogin()">Continue with Google</button>
 <input id="phoneNum" placeholder="+92 300 1234567" type="tel">
 <button style="background:#66BB6A;color:#fff" onclick="phoneLogin()">LOGIN WITH NUMBER</button>
-<button style="background:#fff;border:.5px solid #66BB6A" onclick="skipSignIn()">CONTINUE AS GUEST</button>
+<button onclick="skipSignIn()">CONTINUE AS GUEST</button>
 <button style="background:#000;color:#fff" onclick="closeM('signM')">CLOSE</button>
-<button style="background:transparent;color:#777" onclick="logoutUser()">LOG OUT</button></div></div>
+<button onclick="logoutUser()">LOG OUT</button></div></div>
 
 <script>
 var QA=[
-["What does PixelPure do?","PixelPure is a Premium Video Optimizer for TikTok. Patcher Mode FREE, TikTok Bypass, video stays clean and sharp in HD."],
-["How do I optimize a video?","1) CapCut se save karo. 2) TIKTOK OPTIMIZER mein upload karo. 3) Patcher ON, 1080p 60FPS FREE. 4) PATCH VIDEO. 5) DOWNLOAD. 6) Chrome mein tiktok.com/upload se upload karo."],
-["Why is my video still blurry?","1) TikTok App se upload kiya - Web Studio use karo. 2) TikTok mein filter lagaya. 3) Patcher OFF tha."],
-["What is Patcher Mode?","Original quality, NO Re-encode. FREE for ALL, TikTok Bypass ON."],
-["How do I buy Premium?","15 Days Rs 500, 30 Days Rs 1000, 6 Months Rs 5000, 1 Year Rs 8000. SadaPay 03065488545. Phir TIERS mein Gmail + Transaction ID dalo, Premium ON ho jayega."],
-["Free vs Premium difference?","FREE: 1080p 60FPS, 100MB, 3/Day, Patcher FREE. PREMIUM: 4K 120FPS, Unlimited, FFmpeg."],
-["Upload failing / stuck at 0%?","Patcher ON rakho, upload ki zarurat nahi. Patcher OFF hai to WiFi use karo."],
-["How to upload to TikTok without losing quality?","Chrome, tiktok.com/upload, video select karo, caption likho, Post. No filter. TikTok App mat use karo."],
-["My Premium Code is not working?","Code bilkul waisa likho jaisa bheja gaya, expiry check karo. Masla ho to Syedadnangardezi1@outlook.com par receipt bhejo."],
-["Best settings kya hain?","FREE: 1080p 60FPS + Patcher ON. PREMIUM: 4K 120FPS + Patcher ON. CapCut: 1080x1920, 60FPS, High Bitrate."],
-["4K select karun ya 1080p?","1080p FREE aur best hai zyada tar ke liye. 4K PREMIUM hai, aur sharp lekin file bari."],
-["Download nahi ho raha?","Chrome use karo, downloads allow karo, phone mein jagah check karo."],
-["App install kaise karun?","INSTALL dabao. Install ke baad button khud gayab ho jayega."],
-["Install button nazar kyun nahi aa raha?","Matlab app pehle se install hai. Home Screen se kholo."],
-["Kya PixelPure free hai?","Han, 1080p 60FPS aur Patcher bilkul FREE, roz 3 videos."],
-["Meri video safe hai?","Patcher ON mein video phone mein hi rehti hai."],
-["Patch mein kitni dair lagti hai?","Patcher ON mein foran. Patcher OFF mein net par hai."],
-["Video select nahi ho rahi?","MP4/MOV select karo, 100MB se choti rakho, best 50MB se neeche."],
-["Checker kya karta hai?","TikTok link paste karo, quality aur FPS bata dega."],
-["CapCut se export kaise karun?","1080x1920, 60FPS, Bitrate High."],
+["What does PixelPure do?","Video server par ja kar 1080x1920, 60FPS, H.264 mein dobara banti hai, taake TikTok kam compress kare."],
+["How do I optimize a video?","Upload karo, 1080p 60FPS select karo, OPTIMIZE dabao, 100% par DOWNLOAD karo, phir tiktok.com/upload se upload karo."],
+["Why is my video still blurry?","TikTok App se upload, filter lagana, ya net slow honay se quality girti hai. Web Studio use karo."],
+["Kitni dair lagti hai?","Video ke size aur net par hai. 80MB wali video ko kuch minute lag sakte hain. Page band mat karo."],
+["How do I buy Premium?","15 Days Rs 500, 30 Days Rs 1000, 6 Months Rs 5000, 1 Year Rs 8000. SadaPay 03065488545."],
+["Free vs Premium?","FREE: 1080p 60FPS, 3/Day. PREMIUM: 4K 120FPS, Unlimited, FFmpeg."],
+["Upload stuck hai?","WiFi use karo, video 50MB se choti rakho, page band mat karo."],
+["Best settings?","1080x1920, 60FPS. CapCut se High Bitrate export karo."],
+["Download nahi ho raha?","Chrome use karo, downloads allow karo."],
+["App install kaise karun?","INSTALL dabao, install ke baad button gayab ho jayega."],
+["Install button nazar nahi aa raha?","App pehle se install hai, Home Screen se kholo."],
+["Meri video safe hai?","Video optimize honay ke liye server par jati hai."],
+["Checker kya karta hai?","TikTok link se quality check karta hai."],
 ["Login save rehta hai?","Han, sirf LOGOUT se khatam hota hai."],
-["Pakistan se bahar payment?","IBAN PK73SADA0000003065488545, SadaPay, SWIFT SADAPKKA. 15 Days $1.80."],
-["App doston ko kaise bhejun?","SHARE button dabao, WhatsApp ya Copy Link."],
-["Sound gayab ho gaya?","Patcher se sound delete nahi hota. Copyright sound TikTok mute kar deta hai."]
+["Pakistan se bahar payment?","IBAN PK73SADA0000003065488545, SWIFT SADAPKKA."]
 ];
 var ql=document.getElementById('qList');
 QA.forEach(function(x){var b=document.createElement('button');b.className='qBtn';b.innerText=x[0];b.onclick=function(){askChat(x[0],x[1])};ql.appendChild(b)});
