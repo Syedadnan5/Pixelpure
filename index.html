@@ -66,11 +66,14 @@ input,select{width:100%;padding:14px;border-radius:14px;border:.5px solid #D8EED
 #termBox .y,#termBox2 .y{color:#ffd600}
 #autoPost{display:block;width:100%;background:#ff2d55;color:#fff;border:none;padding:19px;border-radius:18px;font-size:19px;margin:12px 0;cursor:pointer}
 #doneTxt{color:#888;letter-spacing:3px;font-size:13px;margin:12px 0}
+.shopBanner{margin:12px 16px}.shopBanner a{display:block;background:linear-gradient(135deg,#0b3d2e,#14532d);border:1px solid #f5c542;color:#f5c542;text-align:center;padding:18px;border-radius:24px;text-decoration:none;font-size:18px}
+.shopBanner small{color:#fff;font-size:12px}
 </style></head><body>
 <script>
 var f=null,q="HD 1080p 60FPS",selQ="1080p",engine="Original",tot=0,lastUrl="",origUrl="";
 var GOOGLE_CLIENT_ID="256938159093-tq1tpgh28ogk4418om9q146jklhsttg6.apps.googleusercontent.com";
 var APP_LINK="https://syedadnan5.github.io/Pixelpure/";
+var SHOP_LINK="https://aadds.incart.pk";
 function toast(m){var t=document.getElementById("toast");if(!t)return;t.innerText=m;t.style.display="block";setTimeout(function(){t.style.display="none"},2500)}
 function shareApp(){var txt="Fix Blurry TikTok Videos | 4K 120FPS | FREE\n"+APP_LINK;if(navigator.share)navigator.share({title:"PixelPure PRO",text:txt,url:APP_LINK}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){toast("Link Copied!")})}
 function shareWhatsApp(){window.open("https://wa.me/?text="+encodeURIComponent("Fix Blurry TikTok Videos "+APP_LINK),"_blank")}
@@ -164,6 +167,9 @@ window.addEventListener('load',function(){restoreLogin();updateLiveStats();updat
 <button id="homeInstallBtn" onclick="installApp()" style="width:100%;margin-top:10px;padding:14px;border-radius:30px;background:#fff;border:none">DOWNLOAD APP - INSTALL NOW</button>
 <button onclick="shareApp()" style="width:100%;margin-top:10px;padding:14px;border-radius:30px;background:rgba(255,255,255,.1);color:#fff">SHARE APP WITH FRIENDS</button>
 <div style="display:flex;gap:8px;margin-top:10px"><button onclick="shareWhatsApp()" style="flex:1;padding:12px;border-radius:30px;border:none;background:#25D366;color:#fff">WhatsApp</button><button onclick="copyAppLink()" style="flex:1;padding:12px;border-radius:30px;border:none;background:#fff">Copy Link</button><button onclick="shareTikTok()" style="flex:1;padding:12px;border-radius:30px;background:#000;color:#fff">TikTok</button></div></div>
+
+<div class="shopBanner"><a href="https://aadds.incart.pk" target="_blank">🛒 AADDS SHOP<br><small>Ghar Ki Har Cheez - Cash on Delivery</small></a></div>
+
 <div style="margin:12px 16px"><p style="color:#66BB6A;font-size:11px;letter-spacing:3px">PLATFORM</p><h2 style="font-size:28px;margin:6px 0 14px">LIVE STATS</h2>
 <div style="background:#111;border-radius:22px;padding:20px;margin-bottom:12px"><span style="color:#888;font-size:12px">TOTAL OPTIMIZATIONS</span><b id="liveTotal" style="font-size:38px;display:block;margin:14px 0 8px">1,247</b></div>
 <div style="background:#111;border-radius:22px;padding:20px;margin-bottom:12px"><span style="color:#888;font-size:12px">USERS REGISTERED</span><b id="liveUsers" style="font-size:38px;display:block;margin:14px 0 8px">892</b></div>
@@ -173,6 +179,8 @@ window.addEventListener('load',function(){restoreLogin();updateLiveStats();updat
 <button class="btnMain green" onclick="showPage('p-optimizer',document.querySelectorAll('.bot button')[2])">GO TO TIKTOK OPTIMIZER</button>
 <button id="quickInstallBtn" class="btnMain" onclick="installApp()">DOWNLOAD APP</button>
 <button class="btnMain" onclick="shareApp()">SHARE APP</button></div>
+
+<div class="shopBanner"><a href="https://aadds.incart.pk" target="_blank">🛒 AADDS SHOP - ORDER KARO<br><small>Cash on Delivery - Poore Pakistan Mein</small></a></div>
 </div>
 
 <div class="page" id="p-optimizer">
@@ -205,6 +213,9 @@ window.addEventListener('load',function(){restoreLogin();updateLiveStats();updat
 <div id="doneTxt">DONE - CLICK DOWNLOAD</div><div id="termBox"></div>
 <button id="autoPost" onclick="uploadTik()">AUTO POST<br><small style="font-size:12px">(HIGHLY RECOMMENDED)</small></button>
 <a class="dl" id="dl" href="#" download>DOWNLOAD OPTIMIZED VIDEO</a>
+
+<div class="shopBanner" style="margin:14px 0 0"><a href="https://aadds.incart.pk" target="_blank">🛒 AADDS SHOP<br><small>Ghar Ki Har Cheez - Cash on Delivery</small></a></div>
+
 <div style="margin-top:14px;text-align:left"><h3 style="color:#fff;font-size:20px">04 - Upload to TikTok</h3>
 <input id="visitorTikId" placeholder="@your TikTok ID"><button class="btnMain" onclick="saveTik()">LINK MY TIKTOK</button>
 <p id="tikMsg" style="color:#8aff00;font-size:12px;text-align:center"></p>
@@ -218,10 +229,12 @@ window.addEventListener('load',function(){restoreLogin();updateLiveStats();updat
 <div class="howStep"><h3>STEP 02</h3><p>Upload it in TIKTOK OPTIMIZER. All qualities and both engines are free.</p></div>
 <div class="howStep"><h3>STEP 03</h3><p>Tap OPTIMIZE. The video goes to the server. Do not close the page.</p></div>
 <div class="howStep"><h3>STEP 04</h3><p>At 100%, tap DOWNLOAD, then upload from tiktok.com/upload.</p></div>
-<div class="howStep"><h3>STEP 05</h3><p>Paste your link in CHECKER to check the quality.</p></div></div>
+<div class="howStep"><h3>STEP 05</h3><p>Paste your link in CHECKER to check the quality.</p></div>
+<div class="shopBanner"><a href="https://aadds.incart.pk" target="_blank">🛒 AADDS SHOP<br><small>Cash on Delivery</small></a></div></div>
 
 <div class="page" id="p-check"><div class="checkerHero"><h1>Video Quality Checker</h1><p>Paste your TikTok link.</p></div>
-<div class="card"><input id="checkLink" placeholder="https://www.tiktok.com/@username/video/..."><button class="btnMain green" onclick="checkVideo()">CHECK VIDEO QUALITY</button><div id="checkResult" class="checkResult"></div></div></div>
+<div class="card"><input id="checkLink" placeholder="https://www.tiktok.com/@username/video/..."><button class="btnMain green" onclick="checkVideo()">CHECK VIDEO QUALITY</button><div id="checkResult" class="checkResult"></div></div>
+<div class="shopBanner"><a href="https://aadds.incart.pk" target="_blank">🛒 AADDS SHOP<br><small>Cash on Delivery</small></a></div></div>
 
 <div class="bot">
 <button class="active" onclick="showPage('p-home',this)"><span class="ic">⊞</span><span>HOME</span></button>
