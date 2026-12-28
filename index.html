@@ -106,7 +106,7 @@ function opt(){
   var fpsV=(selQ=="1080p120"||selQ=="4k120")?120:60;
   var w=(selQ=="4k"||selQ=="4k120")?2160:1080;
   var h=(selQ=="4k"||selQ=="4k120")?3840:1920;
-  var trans="w_"+w+",h_"+h+",c_fill,fps_"+fpsV+",vc_h264,br_25m,ac_aac,f_mp4/";
+  var trans="w_"+w+",h_"+h+",c_fill,fps_"+fpsV+",vc_h264,q_100,br_25m,ac_aac,f_mp4/";
   var fd=new FormData();fd.append("file",picked);fd.append("upload_preset","pixelpure_unsigned");fd.append("resource_type","video");
   var xhr=new XMLHttpRequest();
   xhr.open("POST","https://api.cloudinary.com/v1_1/qk80wnvp/video/upload",true);
