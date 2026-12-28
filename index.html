@@ -1,79 +1,76 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PixelPure PRO</title><link rel="manifest" href="manifest.json?v=176"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PixelPure PRO"><link rel="apple-touch-icon" href="logo.jpg?v=176"><link rel="icon" href="logo.jpg?v=176"><script src="https://accounts.google.com/gsi/client" async defer></script><style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,Arial,sans-serif;font-weight:600}body{background:#000;color:#fff;padding-bottom:150px}h1,h2,h3,b{font-weight:800}
-.top{padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:rgba(0,0,0,.92);z-index:100}
-.topLeft{display:flex;align-items:center;gap:9px}.logoBox{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#0A2E1A,#000);border:.5px solid rgba(102,187,106,.65);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900}
-.top b{font-size:19px}.top b i{color:#66BB6A;font-style:normal}.top small{font-size:8px;letter-spacing:3px;color:#888;display:block}
-.top button{background:#fff;color:#000;border:none;padding:9px 16px;border-radius:30px;font-weight:800;font-size:12px;cursor:pointer}
-.heroPrem{margin:14px 16px;padding:22px;border-radius:28px;background:linear-gradient(135deg,#0A0A0A,#111 45%,#0A2E1A);border:.5px solid rgba(102,187,106,.4);text-align:center}
-.heroLogo{width:92px;height:92px;margin:0 auto;border-radius:26px;background:linear-gradient(135deg,#0A2E1A,#000 60%,#0A2E1A);display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:900}
-.heroPrem h1{font-size:32px;line-height:1.15;margin:14px 0 8px}.heroPrem p{color:#C8E6C9;font-size:13px;line-height:1.7}
-.heroBtn{display:flex;gap:10px;margin-top:18px}.heroBtn button{flex:1;padding:15px;border-radius:30px;font-weight:800;border:none;font-size:13px;cursor:pointer}
-.grid4{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 16px}.mini{background:#fff;color:#000;border-radius:22px;padding:16px}.mini small{color:#555;font-size:10px}.mini b{font-size:22px}.mini .sub{font-size:11px;color:#555}
-.card{background:#fff;color:#000;border-radius:26px;padding:22px;margin:12px 16px}.lbl{font-size:11px;color:#2E7D32;letter-spacing:2px}
-.up{border:1px dashed rgba(102,187,106,.6);border-radius:20px;padding:28px;text-align:center;margin:12px 0;background:#F1F8E9;cursor:pointer}
-video{width:100%;border-radius:14px;display:none;margin-top:10px}
-input,select{width:100%;padding:14px;border-radius:14px;border:.5px solid #D8EEDB;background:#F9FBF9;color:#000;margin:6px 0;outline:none}
-.oneRow{display:flex;gap:6px;margin:12px 0}.oneRow button{flex:1;padding:15px 2px;border-radius:18px;font-size:12px;border:.5px solid #E8E8E8;background:#FAFAFA;color:#000;cursor:pointer}
-.oneRow button.on{background:linear-gradient(135deg,#2E7D32,#66BB6A);color:#fff}
-.seg{display:flex;gap:6px;margin:10px 0;background:#111;border:1px solid #333;border-radius:50px;padding:5px}
-.seg button{flex:1;padding:16px 4px;border-radius:50px;font-size:14px;border:none;background:transparent;color:#999;cursor:pointer}
-.seg button.on{background:#8aff00;color:#000}
-.btnMain{display:block;background:#111;color:#fff;padding:17px;border-radius:30px;margin:12px 0;width:100%;font-size:14px;cursor:pointer;border:.5px solid rgba(255,255,255,.6)}
-.btnMain.green{background:linear-gradient(135deg,#2E7D32,#66BB6A)}
-.bar{height:6px;background:#E8F5E9;border-radius:20px;overflow:hidden;margin:8px 0}.fill{height:100%;width:0;background:#66BB6A}
-.res{display:none;background:#0d0d14;color:#fff;border-radius:22px;padding:16px;margin:12px 16px;text-align:center}
-.res h3{color:#8aff00;font-size:64px;line-height:1}#ri{color:#ccc;font-size:16px;line-height:1.6}
-.dl{display:block;background:#00c853;color:#000;padding:20px;border-radius:18px;margin-top:10px;text-decoration:none;font-size:17px}
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PixelPure PRO</title><link rel="manifest" href="manifest.json?v=177"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PixelPure PRO"><link rel="apple-touch-icon" href="logo.jpg?v=177"><link rel="icon" href="logo.jpg?v=177"><script src="https://accounts.google.com/gsi/client" async defer></script><style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,Arial,sans-serif;font-weight:600;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(600px 300px at 50% -50px,rgba(102,187,106,.18),transparent),#050505;color:#fff;padding-bottom:104px}
+h1,h2,h3,b{font-weight:800}
+@keyframes blink{0%,100%{box-shadow:0 0 0 rgba(138,255,0,0)}50%{box-shadow:0 0 14px rgba(138,255,0,.55)}}
+button,.dl,.shopBanner a{animation:blink 1.9s ease-in-out infinite;transition:.2s}button:active{transform:scale(.97)}
+.top{padding:10px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:rgba(5,5,5,.88);backdrop-filter:blur(14px);z-index:100;border-bottom:1px solid rgba(255,255,255,.06)}
+.topLeft{display:flex;align-items:center;gap:8px}.top b{font-size:16px;letter-spacing:.5px}.top b i{color:#66BB6A;font-style:normal}.top small{font-size:7px;letter-spacing:3px;color:#888;display:block}
+.top button{background:#fff;color:#000;border:none;padding:7px 13px;border-radius:30px;font-weight:800;font-size:11px;cursor:pointer}
+.heroPrem{margin:12px 14px;padding:20px 16px;border-radius:24px;background:linear-gradient(145deg,#0c0c0c,#111 45%,#0A2E1A);border:1px solid rgba(102,187,106,.35);text-align:center}
+.heroPrem h1{font-size:27px;line-height:1.15;margin:12px 0 6px}.heroPrem p{color:#C8E6C9;font-size:12px;line-height:1.6}
+.heroBtn{display:flex;gap:8px;margin-top:14px}.heroBtn button{flex:1;padding:11px;border-radius:30px;font-weight:800;border:none;font-size:12px;cursor:pointer}
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 14px}
+.mini{background:#0e0e0e;color:#fff;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:12px}.mini small{color:#888;font-size:9px;letter-spacing:1px}.mini b{font-size:17px}.mini .sub{font-size:10px;color:#888}
+.card{background:#0e0e0e;color:#fff;border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:16px;margin:10px 14px}
+.card p{color:#999!important}.lbl{font-size:10px;color:#66BB6A!important;letter-spacing:2px}
+.up{border:1px dashed rgba(102,187,106,.55);border-radius:16px;padding:18px;text-align:center;margin:10px 0;background:rgba(102,187,106,.07);cursor:pointer}.up h3{font-size:16px}
+video{width:100%;border-radius:12px;display:none;margin-top:10px}
+input,select{width:100%;padding:11px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#151515;color:#fff;margin:6px 0;outline:none;font-size:13px}
+.oneRow{display:flex;gap:6px;margin:10px 0}.oneRow button{flex:1;padding:10px 2px;border-radius:14px;font-size:12px;border:1px solid rgba(255,255,255,.1);background:#151515;color:#fff;cursor:pointer}.oneRow button small{font-size:8px;color:#999}.oneRow button.on{background:linear-gradient(135deg,#2E7D32,#66BB6A);color:#fff}.oneRow button.on small{color:#e8f5e9}
+.seg{display:flex;gap:5px;margin:9px 0;background:#111;border:1px solid #2a2a2a;border-radius:50px;padding:4px}.seg button{flex:1;padding:10px 4px;border-radius:50px;font-size:11px;border:none;background:transparent;color:#999;cursor:pointer}.seg button.on{background:#8aff00;color:#000}
+.btnMain{display:block;background:#171717;color:#fff;padding:12px;border-radius:30px;margin:8px 0;width:100%;font-size:12px;cursor:pointer;border:1px solid rgba(255,255,255,.14)}
+.btnMain.green{background:linear-gradient(135deg,#2E7D32,#66BB6A);border:none}
+.bar{height:5px;background:#222;border-radius:20px;overflow:hidden;margin:8px 0}.fill{height:100%;width:0;background:#66BB6A}
+.res{display:none;background:#0d0d14;color:#fff;border:1px solid rgba(138,255,0,.25);border-radius:20px;padding:16px;margin:10px 14px;text-align:center}
+.res h3{color:#8aff00;font-size:48px;line-height:1}#ri{color:#ccc;font-size:13px;line-height:1.6}
+.dl{display:block;background:#00c853;color:#000;padding:14px;border-radius:16px;margin-top:10px;text-decoration:none;font-size:14px;font-weight:800}
 .page{display:none}.page.active{display:block}
-.bot{position:fixed;bottom:12px;left:8px;right:8px;background:#111;border-radius:55px;display:flex;padding:15px 8px 16px;z-index:999;overflow-x:auto}
-.bot button{flex:1;min-width:62px;background:transparent;border:none;color:#8A8A8A;font-size:11px;padding:9px 2px 12px;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;gap:7px}
-.bot button .ic{font-size:30px;line-height:1;filter:grayscale(1);opacity:.7}.bot button.active{color:#7CFC00}.bot button.active .ic{filter:none;opacity:1}
-.bot button.active:after{content:"";position:absolute;left:18%;right:18%;bottom:-2px;height:4px;background:#7CFC00;border-radius:10px}
+.bot{position:fixed;bottom:10px;left:10px;right:10px;background:rgba(17,17,17,.94);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.08);border-radius:28px;display:flex;padding:8px 4px;z-index:999}
+.bot button{flex:1;min-width:56px;background:transparent;border:none;color:#8A8A8A;font-size:8px;letter-spacing:.4px;padding:5px 2px;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;animation:none}
+.bot button .ic{font-size:19px;line-height:1;filter:grayscale(1);opacity:.7}.bot button.active{color:#7CFC00}.bot button.active .ic{filter:none;opacity:1}
+.bot button.active:after{content:"";position:absolute;left:30%;right:30%;bottom:-3px;height:3px;background:#7CFC00;border-radius:10px;box-shadow:0 0 10px #7CFC00}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:1000;padding:20px}
-.box{background:#fff;color:#000;border-radius:24px;padding:22px;width:100%;max-width:360px}.box button{width:100%;padding:13px;border:none;border-radius:30px;margin-top:6px;cursor:pointer}
-.chatFab{position:fixed;bottom:118px;right:12px;border-radius:50px;background:#00c853;color:#fff;padding:16px 24px;font-size:18px;z-index:998;cursor:pointer;border:none}
-.chatWin{background:#0A0A0A;color:#fff;border-radius:22px;width:100%;max-width:380px;height:560px;max-height:85vh;display:flex;flex-direction:column;overflow:hidden}
-.chatHead{padding:13px 15px;display:flex;justify-content:space-between;align-items:center}
-.chatBody{flex:1;overflow-y:auto;padding:12px}.msg{max-width:88%;padding:11px 13px;border-radius:15px;font-size:13px;line-height:1.7;margin:6px 0}
-.msg.botMsg{background:#111;color:#E0E0E0}
-.qBtn{background:rgba(255,255,255,.05);border:.5px solid rgba(102,187,106,.35);color:#fff;padding:13px;border-radius:16px;font-size:13px;margin:6px 0;width:100%;text-align:left;cursor:pointer}
-.installBar{background:#66BB6A;color:#fff;border-radius:20px;padding:14px;margin:12px 16px;display:flex;justify-content:space-between;align-items:center}
-.installBar button{background:#fff;color:#000;border:none;padding:10px 16px;border-radius:30px;cursor:pointer}
+.box{background:#111;color:#fff;border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:18px;width:100%;max-width:340px}.box button{width:100%;padding:11px;border:none;border-radius:30px;margin-top:6px;cursor:pointer;font-size:12px}
+.chatFab{position:fixed;bottom:88px;right:12px;border-radius:50px;background:#00c853;color:#fff;padding:10px 17px;font-size:13px;z-index:998;cursor:pointer;border:none;font-weight:800}
+.chatWin{background:#0A0A0A;color:#fff;border-radius:20px;width:100%;max-width:380px;height:540px;max-height:85vh;display:flex;flex-direction:column;overflow:hidden}
+.chatHead{padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+.chatBody{flex:1;overflow-y:auto;padding:12px}.msg{max-width:88%;padding:10px 12px;border-radius:14px;font-size:12px;line-height:1.6;margin:6px 0}.msg.botMsg{background:#151515;color:#E0E0E0}
+.qBtn{background:rgba(255,255,255,.05);border:1px solid rgba(102,187,106,.3);color:#fff;padding:11px;border-radius:14px;font-size:12px;margin:5px 0;width:100%;text-align:left;cursor:pointer}
+.installBar{background:linear-gradient(135deg,#1b5e20,#66BB6A);color:#fff;border-radius:16px;padding:11px 14px;margin:10px 14px;display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.installBar button{background:#fff;color:#000;border:none;padding:8px 14px;border-radius:30px;cursor:pointer;font-size:11px;font-weight:800}
 .chatHelpBtn{display:block;background:#000;color:#fff;text-align:center;padding:9px;border-radius:30px;text-decoration:none;font-size:11px}
-.chatPop{position:fixed;left:12px;right:12px;bottom:110px;z-index:1100;display:none}.chatPop.show{display:block}
-.chatPopBox{background:#0A0A0A;border:.5px solid rgba(102,187,106,.65);border-radius:22px;padding:16px;color:#fff;max-height:52vh;overflow-y:auto}
-.chatPopBox h3{color:#A5D6A7}.chatPopBox p{font-size:13px;line-height:1.7;margin-top:8px}
-.chatPopClose{position:absolute;top:-10px;right:4px;background:#000;color:#fff;width:30px;height:30px;border-radius:50%;cursor:pointer}
-.qualityBadge{display:inline-block;background:#0A0A0A;color:#A5D6A7;font-size:11px;padding:5px 11px;border-radius:20px}
-.chatLogo{width:34px;height:34px;border-radius:10px;background:#0A2E1A;display:flex;align-items:center;justify-content:center}
-.toast{position:fixed;left:50%;bottom:125px;transform:translateX(-50%);background:#111;color:#fff;padding:11px 18px;border-radius:30px;font-size:13px;z-index:1200;display:none;white-space:nowrap}
-.checkerHero{background:#fff;color:#000;border-radius:26px;padding:24px;margin:12px 16px;text-align:center}
-.checkResult{background:#F1F8E9;border-radius:18px;padding:16px;margin-top:12px;display:none}
-.howStep{background:#fff;color:#000;border-radius:22px;padding:20px;margin:12px 16px}.howStep p{color:#666;font-size:13px;line-height:1.6}
-#ppBanner{background:#f4ffe8;color:#000;border-radius:24px;padding:18px;margin:12px 16px}#ppBanner b{font-size:20px}
-#ppBanner p{color:#444;font-size:14px;line-height:1.5;margin:6px 0 14px}
-#ppBanner button{width:100%;background:#8aff00;color:#000;border:none;padding:17px;border-radius:50px;font-size:17px;cursor:pointer}
-#ppPill{display:block;width:fit-content;margin:18px auto;background:#111;color:#8aff00;border:1px solid #333;padding:12px 22px;border-radius:50px;letter-spacing:3px;font-size:13px}
-#ppHead{text-align:center;padding:0 16px}#ppHead h1{font-size:40px;line-height:1.1}
-#ppHead p{color:#999;font-size:16px;margin:12px 0 18px}
-#ppHdr{letter-spacing:2px;font-size:15px}#ppHdr span{border:2px solid #fff;border-radius:8px;padding:3px 8px}
-#ppEngine{margin:26px 16px 10px}#ppEngine small{color:#8aff00;letter-spacing:3px}#ppEngine h2{font-size:30px;margin-top:10px}
-#progBox{display:none;background:#0d0d14;border-radius:22px;padding:24px 18px;margin:12px 16px;text-align:center}
-#bigPct{color:#8aff00;font-size:64px;line-height:1}#progTxt{color:#ccc;font-size:17px;margin:16px 0}
-#progBar{height:6px;background:#333;border-radius:20px;overflow:hidden}#progFill{height:100%;width:0;background:#8aff00;transition:width .4s}
-#engTxt{color:#888;letter-spacing:3px;font-size:13px;margin:16px 0}
-#termBox,#termBox2{background:#050505;border:1px solid #222;border-radius:16px;padding:16px;text-align:left;font-family:monospace;font-size:14px;line-height:1.7;color:#8aff00;margin:14px 0;max-height:190px;overflow-y:auto}
+.chatPop{position:fixed;left:12px;right:12px;bottom:96px;z-index:1100;display:none}.chatPop.show{display:block}
+.chatPopBox{background:#0A0A0A;border:1px solid rgba(102,187,106,.6);border-radius:18px;padding:14px;color:#fff;max-height:52vh;overflow-y:auto}
+.chatPopBox h3{color:#A5D6A7;font-size:14px}.chatPopBox p{font-size:12px;line-height:1.6;margin-top:8px}
+.chatPopClose{position:absolute;top:-10px;right:4px;background:#000;color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer}
+.qualityBadge{display:inline-block;background:#151515;color:#A5D6A7;font-size:10px;padding:5px 11px;border-radius:20px;border:1px solid rgba(102,187,106,.35)}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:30px;font-size:12px;z-index:1200;display:none;white-space:nowrap;border:1px solid rgba(138,255,0,.4)}
+.checkerHero{background:#0e0e0e;color:#fff;border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:18px;margin:10px 14px;text-align:center}
+.checkResult{background:rgba(102,187,106,.1);border-radius:14px;padding:14px;margin-top:10px;display:none;font-size:13px}
+.howStep{background:#0e0e0e;color:#fff;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:15px;margin:9px 14px}.howStep p{color:#999;font-size:12px;line-height:1.6}
+#ppBanner{background:#101408;color:#fff;border:1px solid rgba(138,255,0,.3);border-radius:20px;padding:15px;margin:10px 14px}#ppBanner b{font-size:16px}
+#ppBanner p{color:#aaa;font-size:12px;line-height:1.5;margin:6px 0 11px}
+#ppBanner button{width:100%;background:#8aff00;color:#000;border:none;padding:12px;border-radius:50px;font-size:13px;cursor:pointer;font-weight:800}
+#ppPill{display:block;width:fit-content;margin:14px auto;background:#111;color:#8aff00;border:1px solid #2a2a2a;padding:8px 16px;border-radius:50px;letter-spacing:2px;font-size:10px}
+#ppHead{text-align:center;padding:0 16px}#ppHead h1{font-size:30px;line-height:1.1}#ppHead p{color:#999;font-size:13px;margin:9px 0 13px}
+#ppHdr{letter-spacing:2px;font-size:12px}#ppHdr span{border:1px solid #fff;border-radius:7px;padding:2px 7px}
+#ppEngine{margin:20px 14px 8px}#ppEngine small{color:#8aff00;letter-spacing:3px;font-size:10px}#ppEngine h2{font-size:23px;margin-top:8px}
+#progBox{display:none;background:#0d0d14;border:1px solid rgba(138,255,0,.25);border-radius:20px;padding:18px 15px;margin:10px 14px;text-align:center}
+#bigPct{color:#8aff00;font-size:48px;line-height:1}#progTxt{color:#ccc;font-size:14px;margin:12px 0}
+#progBar{height:5px;background:#333;border-radius:20px;overflow:hidden}#progFill{height:100%;width:0;background:#8aff00;transition:width .4s}
+#engTxt{color:#888;letter-spacing:3px;font-size:10px;margin:13px 0}
+#termBox,#termBox2{background:#050505;border:1px solid #222;border-radius:14px;padding:13px;text-align:left;font-family:monospace;font-size:12px;line-height:1.6;color:#8aff00;margin:12px 0;max-height:170px;overflow-y:auto}
 #termBox .y,#termBox2 .y{color:#ffd600}
-#autoPost{display:block;width:100%;background:#ff2d55;color:#fff;border:none;padding:19px;border-radius:18px;font-size:19px;margin:12px 0;cursor:pointer}
-#doneTxt{color:#888;letter-spacing:3px;font-size:13px;margin:12px 0}
-.shopBanner{margin:12px 16px}.shopBanner a{display:block;background:linear-gradient(135deg,#0b3d2e,#14532d);border:1px solid #f5c542;color:#f5c542;text-align:center;padding:18px;border-radius:24px;text-decoration:none;font-size:18px}
-.shopBanner small{color:#fff;font-size:12px}
+#autoPost{display:block;width:100%;background:#ff2d55;color:#fff;border:none;padding:14px;border-radius:16px;font-size:15px;margin:10px 0;cursor:pointer;font-weight:800}
+#doneTxt{color:#888;letter-spacing:3px;font-size:10px;margin:10px 0}
+.shopBanner{margin:10px 14px}.shopBanner a{display:block;background:linear-gradient(135deg,#0b3d2e,#14532d);border:1px solid rgba(245,197,66,.7);color:#f5c542;text-align:center;padding:13px;border-radius:18px;text-decoration:none;font-size:14px;font-weight:800}
+.shopBanner small{color:#fff;font-size:10px}
 </style></head><body>
 <script>
 var f=null,q="HD 1080p 60FPS",selQ="1080p",engine="Original",tot=0,lastUrl="",origUrl="";
 var GOOGLE_CLIENT_ID="256938159093-tq1tpgh28ogk4418om9q146jklhsttg6.apps.googleusercontent.com";
 var APP_LINK="https://syedadnan5.github.io/Pixelpure/";
-var SHOP_LINK="https://aadds.incart.pk";
 function toast(m){var t=document.getElementById("toast");if(!t)return;t.innerText=m;t.style.display="block";setTimeout(function(){t.style.display="none"},2500)}
 function shareApp(){var txt="Fix Blurry TikTok Videos | 4K 120FPS | FREE\n"+APP_LINK;if(navigator.share)navigator.share({title:"PixelPure PRO",text:txt,url:APP_LINK}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){toast("Link Copied!")})}
 function shareWhatsApp(){window.open("https://wa.me/?text="+encodeURIComponent("Fix Blurry TikTok Videos "+APP_LINK),"_blank")}
@@ -91,7 +88,6 @@ function pick(inp){var file=inp.files[0];if(!file)return;f=file;window.selFile=f
 function selectQ(m,btn){selQ=m;document.querySelectorAll(".oneRow button").forEach(function(a){a.classList.remove("on")});btn.classList.add("on");q={"1080p":"HD 1080p 60FPS","1080p120":"HD 1080p 120FPS","4k":"4K 60FPS","4k120":"4K 120FPS"}[m];update()}
 function selectEngine(e,btn){engine=e;document.querySelectorAll(".seg button").forEach(function(a){a.classList.remove("on")});btn.classList.add("on");update()}
 function update(){document.getElementById("modeLabel").innerText="Selected: "+q+" | "+engine+" Engine - FREE";document.getElementById("ob").innerText="OPTIMIZE VIDEO - "+q;document.getElementById("qualityBadge").innerText=q+" - 25 Mbps";restoreLogin()}
-function updateLiveStats(){try{var a=parseInt(localStorage.getItem("pp_live_add")||"0"),u=parseInt(localStorage.getItem("pp_live_users")||"0");document.getElementById("liveTotal").innerText=(1247+a).toLocaleString();document.getElementById("liveUsers").innerText=(892+u).toLocaleString();document.getElementById("liveToday").innerText=(34+a).toLocaleString()}catch(e){}}
 function setPct(p,txt){document.getElementById('bigPct').innerText=p+'%';document.getElementById('progFill').style.width=p+'%';if(txt)document.getElementById('progTxt').innerText=txt}
 function logLines(extra){var name=window.selFile?window.selFile.name:'video.mp4',mb=window.selFile?(window.selFile.size/1024/1024).toFixed(1):'0';var html='&gt; PixelPure - Server Optimize<br>&gt; File: '+name+' ('+mb+' MB)<br>&gt; Tier: Free - 100 MB<br>&gt; Engine: '+engine+' - FREE<br>&gt; Quality: '+q+' - 25 Mbps<br>&gt; Connecting to the optimizer...<br>&gt; Compressing...<br><span class="y">&gt; Encoding can take a while if the server is busy.</span>'+(extra||'');document.getElementById('termBox2').innerHTML=html;document.getElementById('termBox').innerHTML=html}
 function opt(){
@@ -126,7 +122,6 @@ function opt(){
         if(finished)return;finished=true;
         clearInterval(timer);setPct(100,'Optimization complete');
         tot++;document.getElementById("tot").innerText=tot;
-        try{localStorage.setItem("pp_live_add",parseInt(localStorage.getItem("pp_live_add")||"0")+1);updateLiveStats()}catch(e){}
         var rs=document.getElementById("rs");rs.style.display="block";
         document.querySelector('#rs h3').innerText='100%';
         document.getElementById('ri').innerText='Optimization complete. '+w+'x'+h+' - '+fpsV+' FPS - 25 Mbps - H.264';
@@ -148,34 +143,29 @@ function saveTik(){var v=document.getElementById("visitorTikId").value.trim();if
 function uploadTik(){window.open("https://www.tiktok.com/upload","_blank")}
 function askChat(a,b){document.getElementById("popQ").innerText=a;document.getElementById("popA").innerText=b;document.getElementById("chatPop").classList.add("show")}
 function closePop(){document.getElementById("chatPop").classList.remove("show")}
-function countUser(){try{if(!localStorage.getItem("pp_counted_user")){localStorage.setItem("pp_live_users",parseInt(localStorage.getItem("pp_live_users")||"0")+1);localStorage.setItem("pp_counted_user","1");updateLiveStats()}}catch(e){}}
-function skipSignIn(){closeM("signM");saveLogin("Guest","");countUser()}
-function phoneLogin(){var ph=document.getElementById("phoneNum").value.trim();if(ph.length<10){toast("Enter number");return}if(ph.charAt(0)!=="+")ph="+92"+ph.replace(/^0/,"");saveLogin(ph,ph);countUser();closeM("signM");toast("Login Saved")}
-function googleLogin(){if(typeof google==="undefined"||!google.accounts){toast("Google failed. Use Phone or Guest.");return}google.accounts.oauth2.initTokenClient({client_id:GOOGLE_CLIENT_ID,scope:"email profile",callback:function(res){fetch("https://www.googleapis.com/oauth2/v3/userinfo",{headers:{Authorization:"Bearer "+res.access_token}}).then(function(r){return r.json()}).then(function(p){saveLogin(p.name,p.email);countUser();closeM("signM");toast("Login Saved")})}}).requestAccessToken()}
+function skipSignIn(){closeM("signM");saveLogin("Guest","")}
+function phoneLogin(){var ph=document.getElementById("phoneNum").value.trim();if(ph.length<10){toast("Enter number");return}if(ph.charAt(0)!=="+")ph="+92"+ph.replace(/^0/,"");saveLogin(ph,ph);closeM("signM");toast("Login Saved")}
+function googleLogin(){if(typeof google==="undefined"||!google.accounts){toast("Google failed. Use Phone or Guest.");return}google.accounts.oauth2.initTokenClient({client_id:GOOGLE_CLIENT_ID,scope:"email profile",callback:function(res){fetch("https://www.googleapis.com/oauth2/v3/userinfo",{headers:{Authorization:"Bearer "+res.access_token}}).then(function(r){return r.json()}).then(function(p){saveLogin(p.name,p.email);closeM("signM");toast("Login Saved")})}}).requestAccessToken()}
 function logoutUser(){["pp_logged_in","n","pp_email"].forEach(function(k){localStorage.removeItem(k)});document.getElementById("sBtn").innerText="SIGN IN";closeM("signM");showPage('p-home',document.querySelector('.bot button'))}
-window.addEventListener('load',function(){restoreLogin();updateLiveStats();update();checkInstalled()});
+window.addEventListener('load',function(){restoreLogin();update();checkInstalled()});
 </script>
 
-<div class="top"><div class="topLeft"><img src="logo.jpg?v=176" style="width:38px;height:38px;border-radius:11px"><div><b>PIXEL<i>PURE</i></b><small>PRO</small></div></div><div style="display:flex;gap:6px"><button onclick="shareApp()" style="background:#66BB6A;color:#fff">SHARE</button><button id="sBtn" onclick="openM('signM')">SIGN IN</button></div></div>
+<div class="top"><div class="topLeft"><img src="logo.jpg?v=177" style="width:32px;height:32px;border-radius:9px"><div><b>PIXEL<i>PURE</i></b><small>PRO</small></div></div><div style="display:flex;gap:6px"><button onclick="shareApp()" style="background:#66BB6A;color:#fff">SHARE</button><button id="sBtn" onclick="openM('signM')">SIGN IN</button></div></div>
 <div class="installBar" id="installBar"><div><b>Install PixelPure App</b><br><small>Fast + Full Screen</small></div><button id="installBtn" onclick="installApp()">INSTALL</button></div>
 
 <div class="page active" id="p-home">
-<div class="heroPrem"><img src="logo.jpg?v=176" style="width:92px;height:92px;border-radius:26px"><span style="display:block;margin-top:14px">FREE FOR ALL</span>
+<div class="heroPrem"><img src="logo.jpg?v=177" style="width:72px;height:72px;border-radius:20px"><span style="display:block;margin-top:10px;font-size:10px;letter-spacing:2px;color:#A5D6A7">FREE FOR ALL</span>
 <h1>Create in<br><span style="color:#81C784">Ultra Quality.</span><br>Upload in 4K.</h1>
 <p>Real Server Optimize. Everything is free.</p>
 <div class="heroBtn"><button onclick="showPage('p-optimizer',document.querySelectorAll('.bot button')[2])" style="background:#fff">UPLOAD VIDEO</button><button onclick="showPage('p-optimizer',document.querySelectorAll('.bot button')[2])" style="background:linear-gradient(135deg,#2E7D32,#66BB6A);color:#fff">FREE - START NOW</button></div>
-<button id="homeInstallBtn" onclick="installApp()" style="width:100%;margin-top:10px;padding:14px;border-radius:30px;background:#fff;border:none">DOWNLOAD APP - INSTALL NOW</button>
-<button onclick="shareApp()" style="width:100%;margin-top:10px;padding:14px;border-radius:30px;background:rgba(255,255,255,.1);color:#fff">SHARE APP WITH FRIENDS</button>
-<div style="display:flex;gap:8px;margin-top:10px"><button onclick="shareWhatsApp()" style="flex:1;padding:12px;border-radius:30px;border:none;background:#25D366;color:#fff">WhatsApp</button><button onclick="copyAppLink()" style="flex:1;padding:12px;border-radius:30px;border:none;background:#fff">Copy Link</button><button onclick="shareTikTok()" style="flex:1;padding:12px;border-radius:30px;background:#000;color:#fff">TikTok</button></div></div>
+<button id="homeInstallBtn" onclick="installApp()" style="width:100%;margin-top:8px;padding:11px;border-radius:30px;background:#fff;border:none;font-size:12px;font-weight:800">DOWNLOAD APP - INSTALL NOW</button>
+<button onclick="shareApp()" style="width:100%;margin-top:8px;padding:11px;border-radius:30px;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.12);font-size:12px">SHARE APP WITH FRIENDS</button>
+<div style="display:flex;gap:7px;margin-top:8px"><button onclick="shareWhatsApp()" style="flex:1;padding:10px;border-radius:30px;border:none;background:#25D366;color:#fff;font-size:11px">WhatsApp</button><button onclick="copyAppLink()" style="flex:1;padding:10px;border-radius:30px;border:none;background:#fff;font-size:11px">Copy Link</button><button onclick="shareTikTok()" style="flex:1;padding:10px;border-radius:30px;background:#000;color:#fff;border:1px solid #333;font-size:11px">TikTok</button></div></div>
 
 <div class="shopBanner"><a href="https://aadds.incart.pk" target="_blank">🛒 AADDS SHOP<br><small>Ghar Ki Har Cheez - Cash on Delivery</small></a></div>
 
-<div style="margin:12px 16px"><p style="color:#66BB6A;font-size:11px;letter-spacing:3px">PLATFORM</p><h2 style="font-size:28px;margin:6px 0 14px">LIVE STATS</h2>
-<div style="background:#111;border-radius:22px;padding:20px;margin-bottom:12px"><span style="color:#888;font-size:12px">TOTAL OPTIMIZATIONS</span><b id="liveTotal" style="font-size:38px;display:block;margin:14px 0 8px">1,247</b></div>
-<div style="background:#111;border-radius:22px;padding:20px;margin-bottom:12px"><span style="color:#888;font-size:12px">USERS REGISTERED</span><b id="liveUsers" style="font-size:38px;display:block;margin:14px 0 8px">892</b></div>
-<div style="background:#111;border-radius:22px;padding:20px"><span style="color:#888;font-size:12px">OPTIMIZATIONS TODAY</span><b id="liveToday" style="font-size:38px;display:block;margin:14px 0 8px">34</b></div></div>
-<div class="grid4"><div class="mini"><small>YOUR PLAN</small><br><b style="color:#2E7D32">FREE</b><br><span class="sub">Everything Free</span></div><div class="mini"><small>TOTAL OPTIMIZED</small><br><b id="tot">0</b></div><div class="mini"><small>YOUR LIMIT</small><br><b>Unlimited</b></div><div class="mini"><small>TIKTOK</small><br><b style="font-size:14px">@hussain.05aa</b></div></div>
-<div class="card"><h3>Quick Start</h3><p style="color:#666;font-size:13px;line-height:1.7">1. Open TIKTOK OPTIMIZER<br>2. Upload your video<br>3. Select quality, all free<br>4. Tap OPTIMIZE<br>5. Download and upload from tiktok.com/upload</p>
+<div class="grid4"><div class="mini"><small>YOUR PLAN</small><br><b style="color:#66BB6A">FREE</b><br><span class="sub">Everything Free</span></div><div class="mini"><small>TOTAL OPTIMIZED</small><br><b id="tot">0</b></div><div class="mini"><small>YOUR LIMIT</small><br><b>Unlimited</b></div><div class="mini"><small>TIKTOK</small><br><b style="font-size:13px">@hussain.05aa</b></div></div>
+<div class="card"><h3 style="font-size:16px">Quick Start</h3><p style="font-size:12px;line-height:1.7;margin-top:6px">1. Open TIKTOK OPTIMIZER<br>2. Upload your video<br>3. Select quality, all free<br>4. Tap OPTIMIZE<br>5. Download and upload from tiktok.com/upload</p>
 <button class="btnMain green" onclick="showPage('p-optimizer',document.querySelectorAll('.bot button')[2])">GO TO TIKTOK OPTIMIZER</button>
 <button id="quickInstallBtn" class="btnMain" onclick="installApp()">DOWNLOAD APP</button>
 <button class="btnMain" onclick="shareApp()">SHARE APP</button></div>
@@ -184,47 +174,45 @@ window.addEventListener('load',function(){restoreLogin();updateLiveStats();updat
 </div>
 
 <div class="page" id="p-optimizer">
-<div id="ppBanner"><b>PixelPure AI Enhancer</b> <span style="background:#dfffc2;padding:3px 9px;border-radius:20px;font-size:12px">NEW</span><p>Enhance and Upscale videos, Frame Generation, SDR to HDR Convert.</p><button onclick="showPage('p-optimizer',document.querySelectorAll('.bot button')[2])">START FREE</button></div>
+<div id="ppBanner"><b>PixelPure AI Enhancer</b> <span style="background:rgba(138,255,0,.18);color:#8aff00;padding:2px 8px;border-radius:20px;font-size:10px">NEW</span><p>Enhance and Upscale videos, Frame Generation, SDR to HDR Convert.</p><button onclick="showPage('p-optimizer',document.querySelectorAll('.bot button')[2])">START FREE</button></div>
 <span id="ppPill">PIXELPURE - TIKTOK OPTIMIZER</span>
 <div id="ppHead"><h1>TIKTOK OPTIMIZER.</h1><p>Bypass TikTok compression. Upload full quality</p><div id="ppHdr"><span>HDR 10</span> Dolby Vision SUPPORTED</div></div>
 <div id="ppEngine"><small>PIXELPURE ENGINE</small><h2>BYPASS TIKTOK COMPRESSION</h2></div>
 
-<div class="card"><p class="lbl">01 - UPLOAD</p><h3>Upload Your Video</h3>
-<div class="up" onclick="document.getElementById('file').click()"><h3 id="fn">Drop Your Video Here</h3><p style="color:#666;font-size:12px">MP4 / MOV - Best under 50MB - Max 100MB</p></div>
+<div class="card"><p class="lbl">01 - UPLOAD</p><h3 style="font-size:16px;margin-top:4px">Upload Your Video</h3>
+<div class="up" onclick="document.getElementById('file').click()"><h3 id="fn">Drop Your Video Here</h3><p style="font-size:11px;margin-top:4px">MP4 / MOV - Best under 50MB - Max 100MB</p></div>
 <input type="file" id="file" accept="video/*" onchange="pick(this)" style="display:none">
-<video id="pv" controls playsinline></video><p id="vi" style="color:#777;font-size:12px">No video selected yet.</p></div>
+<video id="pv" controls playsinline></video><p id="vi" style="font-size:11px">No video selected yet.</p></div>
 
 <div class="card"><p class="lbl">02 - QUALITY - REAL SERVER OPTIMIZE - ALL FREE</p>
-<p id="modeLabel" style="text-align:center;color:#2E7D32;font-size:13px;margin-top:8px">Selected: HD 1080p 60FPS</p>
+<p id="modeLabel" style="text-align:center;color:#66BB6A!important;font-size:12px;margin-top:8px">Selected: HD 1080p 60FPS</p>
 <div style="text-align:center;margin:8px 0"><span class="qualityBadge" id="qualityBadge">HD 1080p 60FPS - 25 Mbps</span></div>
 <div class="oneRow"><button class="on" onclick="selectQ('1080p',this)">1080p<br><small>60 FPS - FREE</small></button><button onclick="selectQ('1080p120',this)">1080p<br><small>120 FPS - FREE</small></button><button onclick="selectQ('4k',this)">4K<br><small>60 FPS - FREE</small></button><button onclick="selectQ('4k120',this)">4K<br><small>120 FPS - FREE</small></button></div>
 <p class="lbl">ENGINE - FREE FOR ALL</p>
 <div class="seg"><button class="on" onclick="selectEngine('Original',this)">PixelPure Engine<br><small>(ORIGINAL) - FREE</small></button><button onclick="selectEngine('FFmpeg',this)">PixelPure Engine<br><small>(WITH FFMPEG) - FREE</small></button></div>
-<p style="color:#666;font-size:12px;line-height:1.6">Your video goes to the server and is rebuilt at 25 Mbps. Internet is required and it will take time.</p></div>
+<p style="font-size:11px;line-height:1.6">Your video goes to the server and is rebuilt at 25 Mbps. Internet is required and it will take time.</p></div>
 
 <div class="card"><p class="lbl">03 - OPTIMIZE - REAL</p>
 <button id="ob" class="btnMain green" onclick="opt()">OPTIMIZE VIDEO - HD 1080p 60FPS</button>
-<div id="pb" style="display:none"><p>Optimizing... <b id="pc">0%</b></p><div class="bar"><div class="fill" id="fl"></div></div><p style="color:#777;font-size:11px">Do not close this page or switch apps.</p></div></div>
+<div id="pb" style="display:none"><p style="font-size:12px">Optimizing... <b id="pc">0%</b></p><div class="bar"><div class="fill" id="fl"></div></div><p style="font-size:10px">Do not close this page or switch apps.</p></div></div>
 
 <div id="progBox"><div id="bigPct">0%</div><div id="progTxt">Uploading to server...</div><div id="progBar"><div id="progFill"></div></div><div id="engTxt">PIXELPURE ENGINE V2 - CLOUD</div><div id="termBox2"></div></div>
 
 <div class="res" id="rs"><h3>100%</h3><p id="ri">Optimization complete</p>
 <video id="rv" controls playsinline style="display:none"></video>
 <div id="doneTxt">DONE - CLICK DOWNLOAD</div><div id="termBox"></div>
-<button id="autoPost" onclick="uploadTik()">AUTO POST<br><small style="font-size:12px">(HIGHLY RECOMMENDED)</small></button>
+<button id="autoPost" onclick="uploadTik()">AUTO POST<br><small style="font-size:10px">(HIGHLY RECOMMENDED)</small></button>
 <a class="dl" id="dl" href="#" download>DOWNLOAD OPTIMIZED VIDEO</a>
-
-<div class="shopBanner" style="margin:14px 0 0"><a href="https://aadds.incart.pk" target="_blank">🛒 AADDS SHOP<br><small>Ghar Ki Har Cheez - Cash on Delivery</small></a></div>
-
-<div style="margin-top:14px;text-align:left"><h3 style="color:#fff;font-size:20px">04 - Upload to TikTok</h3>
+<div class="shopBanner" style="margin:12px 0 0"><a href="https://aadds.incart.pk" target="_blank">🛒 AADDS SHOP<br><small>Ghar Ki Har Cheez - Cash on Delivery</small></a></div>
+<div style="margin-top:14px;text-align:left"><h3 style="color:#fff;font-size:16px">04 - Upload to TikTok</h3>
 <input id="visitorTikId" placeholder="@your TikTok ID"><button class="btnMain" onclick="saveTik()">LINK MY TIKTOK</button>
-<p id="tikMsg" style="color:#8aff00;font-size:12px;text-align:center"></p>
-<p style="color:#999;font-size:12px">Your ID: <b id="showTikId">Not Linked</b></p>
+<p id="tikMsg" style="color:#8aff00;font-size:11px;text-align:center"></p>
+<p style="color:#999;font-size:11px">Your ID: <b id="showTikId">Not Linked</b></p>
 <button class="btnMain" onclick="uploadTik()">UPLOAD ON TIKTOK</button>
-<p style="color:#999;font-size:11px">Upload from tiktok.com/upload in Chrome, not from the TikTok app. Do not add a filter.</p></div></div>
+<p style="color:#999;font-size:10px">Upload from tiktok.com/upload in Chrome, not from the TikTok app. Do not add a filter.</p></div></div>
 </div>
 
-<div class="page" id="p-how"><div class="card"><h1>HOW TO USE</h1></div>
+<div class="page" id="p-how"><div class="card"><h1 style="font-size:22px">HOW TO USE</h1></div>
 <div class="howStep"><h3>STEP 01</h3><p>Save your video from CapCut or VN. Use 1080x1920, 60FPS, High Bitrate.</p></div>
 <div class="howStep"><h3>STEP 02</h3><p>Upload it in TIKTOK OPTIMIZER. All qualities and both engines are free.</p></div>
 <div class="howStep"><h3>STEP 03</h3><p>Tap OPTIMIZE. The video goes to the server. Do not close the page.</p></div>
@@ -232,7 +220,7 @@ window.addEventListener('load',function(){restoreLogin();updateLiveStats();updat
 <div class="howStep"><h3>STEP 05</h3><p>Paste your link in CHECKER to check the quality.</p></div>
 <div class="shopBanner"><a href="https://aadds.incart.pk" target="_blank">🛒 AADDS SHOP<br><small>Cash on Delivery</small></a></div></div>
 
-<div class="page" id="p-check"><div class="checkerHero"><h1>Video Quality Checker</h1><p>Paste your TikTok link.</p></div>
+<div class="page" id="p-check"><div class="checkerHero"><h1 style="font-size:22px">Video Quality Checker</h1><p style="color:#999;font-size:12px;margin-top:6px">Paste your TikTok link.</p></div>
 <div class="card"><input id="checkLink" placeholder="https://www.tiktok.com/@username/video/..."><button class="btnMain green" onclick="checkVideo()">CHECK VIDEO QUALITY</button><div id="checkResult" class="checkResult"></div></div>
 <div class="shopBanner"><a href="https://aadds.incart.pk" target="_blank">🛒 AADDS SHOP<br><small>Cash on Delivery</small></a></div></div>
 
@@ -249,20 +237,20 @@ window.addEventListener('load',function(){restoreLogin();updateLiveStats();updat
 <div class="chatPop" id="chatPop"><button class="chatPopClose" onclick="closePop()">X</button><div class="chatPopBox"><h3 id="popQ"></h3><p id="popA"></p></div></div>
 
 <div class="modal" id="chatM" onclick="if(event.target===this)closeM('chatM')"><div class="chatWin">
-<div class="chatHead"><div style="display:flex;gap:9px;align-items:center"><img src="logo.jpg?v=176" style="width:34px;height:34px;border-radius:10px"><div><b>PixelPure Support</b><br><small style="color:#A5D6A7">Online</small></div></div><button onclick="closeM('chatM')" style="background:#000;color:#fff;width:32px;height:32px;border-radius:50%">X</button></div>
+<div class="chatHead"><div style="display:flex;gap:9px;align-items:center"><img src="logo.jpg?v=177" style="width:30px;height:30px;border-radius:9px"><div><b style="font-size:13px">PixelPure Support</b><br><small style="color:#A5D6A7">Online</small></div></div><button onclick="closeM('chatM')" style="background:#000;color:#fff;width:30px;height:30px;border-radius:50%">X</button></div>
 <div class="chatBody"><div class="msg botMsg">Hi! Welcome to PixelPure PRO. Everything is free. Tap any question.</div><div id="qList"></div></div>
 <div style="padding:8px"><a href="mailto:Syedadnangardezi1@outlook.com" class="chatHelpBtn">Still Need Help? Syedadnangardezi1@outlook.com</a></div>
 </div></div>
 
-<div class="modal" id="installM"><div class="box"><h2>Install PixelPure</h2><p>Android Chrome: 3 dots, Add to Home Screen, Install.<br>iPhone Safari: Share, Add to Home Screen, Add.</p><button style="background:#66BB6A;color:#fff" onclick="copyAppLink()">COPY APP LINK</button><button style="background:#000;color:#fff" onclick="closeM('installM')">CLOSE</button></div></div>
+<div class="modal" id="installM"><div class="box"><h2>Install PixelPure</h2><p style="color:#999;font-size:12px;line-height:1.6;margin:8px 0">Android Chrome: 3 dots, Add to Home Screen, Install.<br>iPhone Safari: Share, Add to Home Screen, Add.</p><button style="background:#66BB6A;color:#fff" onclick="copyAppLink()">COPY APP LINK</button><button style="background:#222;color:#fff" onclick="closeM('installM')">CLOSE</button></div></div>
 
 <div class="modal" id="signM" onclick="if(event.target===this)closeM('signM')"><div class="box"><h2>Sign In</h2>
-<button style="background:#000;color:#fff" onclick="googleLogin()">Continue with Google</button>
+<button style="background:#fff;color:#000" onclick="googleLogin()">Continue with Google</button>
 <input id="phoneNum" placeholder="+92 300 1234567" type="tel">
 <button style="background:#66BB6A;color:#fff" onclick="phoneLogin()">LOGIN WITH NUMBER</button>
-<button onclick="skipSignIn()">CONTINUE AS GUEST</button>
-<button style="background:#000;color:#fff" onclick="closeM('signM')">CLOSE</button>
-<button onclick="logoutUser()">LOG OUT</button></div></div>
+<button style="background:#222;color:#fff" onclick="skipSignIn()">CONTINUE AS GUEST</button>
+<button style="background:#222;color:#fff" onclick="closeM('signM')">CLOSE</button>
+<button style="background:#222;color:#fff" onclick="logoutUser()">LOG OUT</button></div></div>
 
 <script>
 var QA=[
