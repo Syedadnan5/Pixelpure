@@ -1,4 +1,4 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PixelPure PRO</title><meta name="description" content="PixelPure PRO"><meta property="og:title" content="PixelPure PRO"><meta property="og:description" content="PixelPure PRO"><meta property="og:url" content="https://syedadnan5.github.io/Pixelpure/"><link rel="manifest" href="manifest.json?v=183"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PixelPure PRO"><link rel="apple-touch-icon" href="logo.jpg?v=183"><link rel="icon" href="logo.jpg?v=183"><script src="https://accounts.google.com/gsi/client" async defer></script><style>
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PixelPure PRO</title><meta name="description" content="PixelPure PRO"><meta property="og:title" content="PixelPure PRO"><meta property="og:description" content="PixelPure PRO"><meta property="og:url" content="https://syedadnan5.github.io/Pixelpure/"><link rel="manifest" href="manifest.json?v=185"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PixelPure PRO"><link rel="apple-touch-icon" href="logo.jpg?v=185"><link rel="icon" href="logo.jpg?v=185"><script src="https://accounts.google.com/gsi/client" async defer></script><style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Inter,Arial,sans-serif;font-weight:750;-webkit-tap-highlight-color:transparent}
 body{background:radial-gradient(600px 300px at 50% -50px,rgba(102,187,106,.18),transparent),#050505;color:#fff;padding-bottom:104px}
 h1,h2,h3,b,button{font-weight:900}p,small,.sub{font-weight:700}
@@ -78,6 +78,14 @@ input,select{width:100%;padding:11px;border-radius:12px;border:1px solid rgba(25
 .slider:before{content:"";position:absolute;width:24px;height:24px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
 .switch input:checked + .slider{background:#00c853}
 .switch input:checked + .slider:before{transform:translateX(24px)}
+.tierCard{background:#0e0e0e;border:1px solid rgba(138,255,0,.35);border-radius:20px;padding:16px;margin:10px 14px}
+.tierCard h2{font-size:22px}.tierCard p{color:#aaa;font-size:12px;line-height:1.7;margin-top:6px}
+.planRow{display:flex;justify-content:space-between;align-items:center;background:#151515;border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:13px;margin:8px 0}
+.planRow b{font-size:15px}.planRow span{color:#8aff00;font-size:15px}
+.offerBox{background:linear-gradient(135deg,#0b3d2e,#14532d);border:1px solid rgba(245,197,66,.7);border-radius:16px;padding:14px;margin:10px 0}
+.offerBox p{color:#fff}
+.accBox{background:#151515;border:1px dashed rgba(138,255,0,.5);border-radius:14px;padding:13px;margin:8px 0;word-break:break-all}
+.accBox small{color:#888;letter-spacing:1px}.accBox b{display:block;font-size:16px;margin:5px 0}
 </style></head><body>
 <script>
 var f=null,q="HD 1080p 60FPS",selQ="1080p",engine="Original",tot=0,lastUrl="",origUrl="";
@@ -129,7 +137,7 @@ function clearVideo(){
   toast("Video Removed");
   window.scrollTo(0,0);
 }
-function selectQ(m,btn){if(m!="1080p"){openM('premiumM');return}selQ=m;document.querySelectorAll(".oneRow button").forEach(function(a){a.classList.remove("on")});btn.classList.add("on");q="HD 1080p 60FPS";update()}
+function selectQ(m,btn){if(m=="4k"||m=="4k120"){showTiers(m);return}if(m!="1080p"){openM('premiumM');return}selQ=m;document.querySelectorAll(".oneRow button").forEach(function(a){a.classList.remove("on")});btn.classList.add("on");q="HD 1080p 60FPS";update()}
 function selectEngine(e,btn){engine=e;document.querySelectorAll(".seg button").forEach(function(a){a.classList.remove("on")});btn.classList.add("on");update()}
 function update(){document.getElementById("modeLabel").innerText="Selected: "+q+" | "+engine+" Engine - FREE";document.getElementById("ob").innerText="OPTIMIZE VIDEO - "+q;document.getElementById("qualityBadge").innerText=q+" - FREE";restoreLogin()}
 function setPct(p,txt){document.getElementById('bigPct').innerText=p+'%';document.getElementById('progFill').style.width=p+'%';if(txt)document.getElementById('progTxt').innerText=txt}
@@ -216,17 +224,61 @@ function skipSignIn(){closeM("signM");saveLogin("Guest","")}
 function phoneLogin(){var ph=document.getElementById("phoneNum").value.trim();if(ph.length<10){toast("Enter number");return}if(ph.charAt(0)!=="+")ph="+92"+ph.replace(/^0/,"");saveLogin(ph,ph);closeM("signM");toast("Login Saved")}
 function googleLogin(){if(typeof google==="undefined"||!google.accounts){toast("Google failed. Use Phone or Guest.");return}google.accounts.oauth2.initTokenClient({client_id:GOOGLE_CLIENT_ID,scope:"email profile",callback:function(res){fetch("https://www.googleapis.com/oauth2/v3/userinfo",{headers:{Authorization:"Bearer "+res.access_token}}).then(function(r){return r.json()}).then(function(p){saveLogin(p.name,p.email);closeM("signM");toast("Login Saved")})}}).requestAccessToken()}
 function logoutUser(){["pp_logged_in","n","pp_email"].forEach(function(k){localStorage.removeItem(k)});document.getElementById("sBtn").innerText="SIGN IN";closeM("signM");showPage('p-home',document.querySelector('.bot button'))}
+var curRates={PKR:1};
+function copyText(t){if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){toast("Copied!")})}
+function convertPrices(){
+  var cur=document.getElementById("curSel").value;
+  var rate=curRates[cur]||1;
+  document.querySelectorAll("[data-pkr]").forEach(function(el){
+    var pkr=parseFloat(el.getAttribute("data-pkr"));
+    var val=pkr*rate;
+    el.innerText=cur+" "+val.toLocaleString(undefined,{maximumFractionDigits:2});
+  });
+}
+function loadCurrencies(){
+  fetch("https://open.er-api.com/v6/latest/PKR").then(function(r){return r.json()}).then(function(d){
+    if(!d.rates)return;
+    curRates=d.rates;
+    var sel=document.getElementById("curSel");
+    var old=sel.value||"PKR";
+    sel.innerHTML="";
+    Object.keys(d.rates).sort().forEach(function(c){
+      var o=document.createElement("option");o.value=c;o.innerText=c;sel.appendChild(o);
+    });
+    sel.value=old;convertPrices();
+  }).catch(function(){});
+}
+function showTiers(plan){
+  showPage('p-tiers',null);
+  loadCurrencies();
+  setTimeout(function(){
+    var id=(plan=="4k120")?"tier4k120":"tier4k60";
+    document.getElementById(id).scrollIntoView({behavior:"smooth"});
+  },100);
+}
+function sendActivation(){
+  var plan=document.getElementById("actPlan").value;
+  var login=document.getElementById("actLogin").value.trim();
+  var txn=document.getElementById("actTxn").value.trim();
+  if(!login){toast("Enter your PixelPure Login ID");return}
+  if(!txn){toast("Enter your Transaction ID");return}
+  var msg="PixelPure Premium Activation\nPlan: "+plan+"\nLogin ID: "+login+"\nTransaction ID: "+txn;
+  if(navigator.clipboard)navigator.clipboard.writeText(msg);
+  toast("Message Copied. Send it on Discord.");
+  setTimeout(function(){window.open(DISCORD_LINK,"_blank")},800);
+}
 window.addEventListener('load',function(){restoreLogin();update();checkInstalled()});
 </script>
 
-<div class="top"><div class="topLeft"><img src="logo.jpg?v=183" style="width:32px;height:32px;border-radius:9px"><div><b>PIXEL<i>PURE</i></b><small>PRO</small></div></div><div style="display:flex;gap:6px"><button onclick="shareApp()" style="background:#66BB6A;color:#fff">SHARE</button><button id="sBtn" onclick="openM('signM')">SIGN IN</button></div></div>
+<div class="top"><div class="topLeft"><img src="logo.jpg?v=185" style="width:32px;height:32px;border-radius:9px"><div><b>PIXEL<i>PURE</i></b><small>PRO</small></div></div><div style="display:flex;gap:6px"><button onclick="shareApp()" style="background:#66BB6A;color:#fff">SHARE</button><button id="sBtn" onclick="openM('signM')">SIGN IN</button></div></div>
 <div class="installBar" id="installBar"><div><b>Install PixelPure App</b><br><small>Fast + Full Screen</small></div><button id="installBtn" onclick="installApp()">INSTALL</button></div>
 
 <div class="page active" id="p-home">
-<div class="heroPrem"><img src="logo.jpg?v=183" style="width:72px;height:72px;border-radius:20px"><span style="display:block;margin-top:10px;font-size:10px;letter-spacing:2px;color:#A5D6A7">FREE FOR ALL</span>
+<div class="heroPrem"><img src="logo.jpg?v=185" style="width:72px;height:72px;border-radius:20px"><span style="display:block;margin-top:10px;font-size:10px;letter-spacing:2px;color:#A5D6A7">FREE FOR ALL</span>
 <h1>Create in<br><span style="color:#81C784">Ultra Quality.</span><br>Upload in 1080p 60FPS.</h1>
 <p>Real Server Optimize. 1080p 60FPS is completely free.</p>
 <div class="heroBtn"><button onclick="showPage('p-optimizer',document.querySelectorAll('.bot button')[2])" style="background:#fff">UPLOAD VIDEO</button><button onclick="showPage('p-optimizer',document.querySelectorAll('.bot button')[2])" style="background:linear-gradient(135deg,#2E7D32,#66BB6A);color:#fff">FREE - START NOW</button></div>
+<button onclick="showTiers('4k')" style="width:100%;margin-top:8px;padding:11px;border-radius:30px;background:linear-gradient(135deg,#b8860b,#f5c542);color:#000;border:none;font-size:12px">🔒 PREMIUM TIERS - 4K PLANS</button>
 <button id="homeInstallBtn" onclick="installApp()" style="width:100%;margin-top:8px;padding:11px;border-radius:30px;background:#fff;border:none;font-size:12px">DOWNLOAD APP - INSTALL NOW</button>
 <button onclick="shareApp()" style="width:100%;margin-top:8px;padding:11px;border-radius:30px;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.12);font-size:12px">SHARE APP WITH FRIENDS</button>
 <div style="display:flex;gap:7px;margin-top:8px"><button onclick="shareWhatsApp()" style="flex:1;padding:10px;border-radius:30px;border:none;background:#25D366;color:#fff;font-size:11px">WhatsApp</button><button onclick="copyAppLink()" style="flex:1;padding:10px;border-radius:30px;border:none;background:#fff;font-size:11px">Copy Link</button><button onclick="shareTikTok()" style="flex:1;padding:10px;border-radius:30px;background:#000;color:#fff;border:1px solid #333;font-size:11px">TikTok</button></div>
@@ -237,6 +289,7 @@ window.addEventListener('load',function(){restoreLogin();update();checkInstalled
 <div class="grid4"><div class="mini"><small>YOUR PLAN</small><br><b style="color:#66BB6A">FREE</b><br><span class="sub">1080p 60FPS Free</span></div><div class="mini"><small>TOTAL OPTIMIZED</small><br><b id="tot">0</b></div><div class="mini"><small>YOUR LIMIT</small><br><b>Unlimited</b></div><div class="mini"><small>TIKTOK</small><br><b style="font-size:13px">@hussain.05aa</b></div></div>
 <div class="card"><h3 style="font-size:16px">Quick Start</h3><p style="font-size:12px;line-height:1.7;margin-top:6px">1. Open TIKTOK OPTIMIZER<br>2. Upload your video<br>3. If quality is low, keep Cloudinary compression ON<br>4. If your video is already 1080p 60 FPS, turn it OFF for bypass<br>5. Tap OPTIMIZE, download, then upload from tiktok.com/upload</p>
 <button class="btnMain green" onclick="showPage('p-optimizer',document.querySelectorAll('.bot button')[2])">GO TO TIKTOK OPTIMIZER</button>
+<button class="btnMain" onclick="showTiers('4k')">🔒 PREMIUM TIERS - 4K PLANS</button>
 <button id="quickInstallBtn" class="btnMain" onclick="installApp()">DOWNLOAD APP</button>
 <button class="btnMain" onclick="shareApp()">SHARE APP</button></div>
 
@@ -297,6 +350,61 @@ window.addEventListener('load',function(){restoreLogin();update();checkInstalled
 <div class="card"><input id="checkLink" placeholder="https://www.tiktok.com/@username/video/..."><button class="btnMain green" onclick="checkVideo()">CHECK VIDEO QUALITY</button><div id="checkResult" class="checkResult"></div></div>
 <div class="shopBanner"><a href="https://aadds.incart.pk" target="_blank">🛒 AADDS SHOP<br><small>Cash on Delivery</small></a></div></div>
 
+<div class="page" id="p-tiers">
+<div class="checkerHero"><h1 style="font-size:24px">PREMIUM TIERS</h1><p style="color:#999;font-size:12px;margin-top:6px">Choose your plan, make the payment, then send your transaction ID.</p></div>
+
+<div class="tierCard">
+<p class="lbl">CURRENCY - WORLDWIDE</p>
+<select id="curSel" onchange="convertPrices()"><option value="PKR">PKR</option></select>
+<p>Select your currency and all prices will convert automatically.</p>
+</div>
+
+<div class="tierCard" id="tier4k60">
+<h2>🔒 4K - 60 FPS</h2>
+<div class="offerBox"><b>🎁 SPECIAL OFFER</b>
+<p>Shop any <b>3 items</b> from our online store and get <b>4K 60FPS Premium FREE for 3 months</b>.</p>
+<p>After shopping, enter your transaction ID and your PixelPure login ID in the form below and send it to us. Your premium will be activated after verification.</p>
+<button class="btnMain green" onclick="window.open('https://aadds.incart.pk','_blank')">🛒 SHOP ON OUR ONLINE STORE</button></div>
+<div class="planRow"><b>1 Month</b><span data-pkr="1000">PKR 1,000</span></div>
+<div class="planRow"><b>6 Months</b><span data-pkr="3500">PKR 3,500</span></div>
+<div class="planRow"><b>1 Year</b><span data-pkr="9000">PKR 9,000</span></div>
+</div>
+
+<div class="tierCard" id="tier4k120">
+<h2>🔒 4K - 120 FPS</h2>
+<p>The fastest and clearest quality.</p>
+<div class="planRow"><b>1 Month</b><span data-pkr="1500">PKR 1,500</span></div>
+<div class="planRow"><b>6 Months</b><span data-pkr="5000">PKR 5,000</span></div>
+<div class="planRow"><b>1 Year</b><span data-pkr="10000">PKR 10,000</span></div>
+</div>
+
+<div class="tierCard">
+<h2>Activate Premium</h2>
+<p>Your transaction ID is your activation key. After payment or shopping, enter that ID and your PixelPure login ID here.</p>
+<select id="actPlan">
+<option>4K 60FPS - 3 Months FREE Offer (3 Items Shopping)</option>
+<option>4K 60FPS - 1 Month</option>
+<option>4K 60FPS - 6 Months</option>
+<option>4K 60FPS - 1 Year</option>
+<option>4K 120FPS - 1 Month</option>
+<option>4K 120FPS - 6 Months</option>
+<option>4K 120FPS - 1 Year</option>
+</select>
+<input id="actLogin" placeholder="PixelPure Login ID (email or number)">
+<input id="actTxn" placeholder="Transaction ID">
+<button class="btnMain green" onclick="sendActivation()">SEND TRANSACTION ID - ACTIVATE PREMIUM</button>
+</div>
+
+<div class="tierCard">
+<h2>Payment Account - SadaPay</h2>
+<p>Send your payment to this account, then enter your transaction ID in the form above.</p>
+<div class="accBox"><small>FOR PAKISTAN</small><b>03065488545</b>
+<button class="btnMain" onclick="copyText('03065488545')">COPY NUMBER</button></div>
+<div class="accBox"><small>INTERNATIONAL - IBAN</small><b>PK73SADA0000003065488545</b>
+<button class="btnMain" onclick="copyText('PK73SADA0000003065488545')">COPY IBAN</button></div>
+</div>
+</div>
+
 <div class="bot">
 <button class="active" onclick="showPage('p-home',this)"><span class="ic">⊞</span><span>HOME</span></button>
 <button onclick="showPage('p-how',this)"><span class="ic">📖</span><span>HOW TO USE</span></button>
@@ -310,7 +418,7 @@ window.addEventListener('load',function(){restoreLogin();update();checkInstalled
 <div class="chatPop" id="chatPop"><button class="chatPopClose" onclick="closePop()">X</button><div class="chatPopBox"><h3 id="popQ"></h3><p id="popA"></p></div></div>
 
 <div class="modal" id="chatM" onclick="if(event.target===this)closeM('chatM')"><div class="chatWin">
-<div class="chatHead"><div style="display:flex;gap:9px;align-items:center"><img src="logo.jpg?v=183" style="width:30px;height:30px;border-radius:9px"><div><b style="font-size:13px">PixelPure Support</b><br><small style="color:#A5D6A7">Online</small></div></div><button onclick="closeM('chatM')" style="background:#000;color:#fff;width:30px;height:30px;border-radius:50%">X</button></div>
+<div class="chatHead"><div style="display:flex;gap:9px;align-items:center"><img src="logo.jpg?v=185" style="width:30px;height:30px;border-radius:9px"><div><b style="font-size:13px">PixelPure Support</b><br><small style="color:#A5D6A7">Online</small></div></div><button onclick="closeM('chatM')" style="background:#000;color:#fff;width:30px;height:30px;border-radius:50%">X</button></div>
 <div class="chatBody"><div class="msg botMsg">Hi! Welcome to PixelPure PRO. 1080p 60FPS is completely free. Tap any question.</div><div id="qList"></div></div>
 <div style="padding:8px"><a href="mailto:Syedadnangardezi1@outlook.com" class="chatHelpBtn">Still Need Help? Syedadnangardezi1@outlook.com</a></div>
 </div></div>
