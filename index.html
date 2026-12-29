@@ -1,4 +1,4 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PixelPure PRO</title><link rel="manifest" href="manifest.json?v=182"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PixelPure PRO"><link rel="apple-touch-icon" href="logo.jpg?v=182"><link rel="icon" href="logo.jpg?v=182"><script src="https://accounts.google.com/gsi/client" async defer></script><style>
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PixelPure PRO</title><meta name="description" content="PixelPure PRO"><meta property="og:title" content="PixelPure PRO"><meta property="og:description" content="PixelPure PRO"><meta property="og:url" content="https://syedadnan5.github.io/Pixelpure/"><link rel="manifest" href="manifest.json?v=183"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PixelPure PRO"><link rel="apple-touch-icon" href="logo.jpg?v=183"><link rel="icon" href="logo.jpg?v=183"><script src="https://accounts.google.com/gsi/client" async defer></script><style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Inter,Arial,sans-serif;font-weight:750;-webkit-tap-highlight-color:transparent}
 body{background:radial-gradient(600px 300px at 50% -50px,rgba(102,187,106,.18),transparent),#050505;color:#fff;padding-bottom:104px}
 h1,h2,h3,b,button{font-weight:900}p,small,.sub{font-weight:700}
@@ -15,7 +15,7 @@ button,.dl,.shopBanner a{animation:blinkStrong 1.6s ease-in-out infinite;transit
 .heroBtn{display:flex;gap:8px;margin-top:14px}.heroBtn button{flex:1;padding:11px;border-radius:30px;border:none;font-size:12px;cursor:pointer}
 .grid4{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 14px}
 .mini{background:#0e0e0e;color:#fff;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:12px}.mini small{color:#888;font-size:9px;letter-spacing:1px}.mini b{font-size:17px}.mini .sub{font-size:10px;color:#888}
-.card{background:#0e0e0e;color:#fff;border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:16px;margin:10px 14px}
+.card{background:#0e0e0e;color:#fff;border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:16px;margin:10px 14px;position:relative}
 .card p{color:#999!important}.lbl{font-size:10px;color:#66BB6A!important;letter-spacing:2px}
 .up{border:1px dashed rgba(102,187,106,.55);border-radius:16px;padding:18px;text-align:center;margin:10px 0;background:rgba(102,187,106,.07);cursor:pointer}.up h3{font-size:16px}
 video{width:100%;border-radius:12px;display:none;margin-top:10px}
@@ -25,8 +25,9 @@ input,select{width:100%;padding:11px;border-radius:12px;border:1px solid rgba(25
 .btnMain{display:block;background:#171717;color:#fff;padding:12px;border-radius:30px;margin:8px 0;width:100%;font-size:12px;cursor:pointer;border:1px solid rgba(255,255,255,.14)}
 .btnMain.green{background:linear-gradient(135deg,#2E7D32,#66BB6A);border:none}
 .bar{height:5px;background:#222;border-radius:20px;overflow:hidden;margin:8px 0}.fill{height:100%;width:0;background:#66BB6A}
-.res{display:none;background:#0d0d14;color:#fff;border:1px solid rgba(138,255,0,.25);border-radius:20px;padding:16px;margin:10px 14px;text-align:center}
+.res{display:none;background:#0d0d14;color:#fff;border:1px solid rgba(138,255,0,.25);border-radius:20px;padding:16px;margin:10px 14px;text-align:center;position:relative}
 .res h3{color:#8aff00;font-size:48px;line-height:1}#ri{color:#ccc;font-size:13px;line-height:1.6}
+.clearX{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:#000;color:#fff;border:1px solid rgba(255,255,255,.35);font-size:14px;cursor:pointer;z-index:5;display:flex;align-items:center;justify-content:center}
 .dl{display:block;background:#00c853;color:#000;padding:14px;border-radius:16px;margin-top:10px;text-decoration:none;font-size:14px;width:100%;border:none;cursor:pointer}
 .page{display:none}.page.active{display:block}
 .bot{position:fixed;bottom:10px;left:10px;right:10px;background:rgba(17,17,17,.94);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.08);border-radius:28px;display:flex;padding:8px 4px;z-index:999}
@@ -86,19 +87,48 @@ var DISCORD_LINK="https://discord.gg/P2SgdUkvz";
 var YOUTUBE_LINK="https://youtube.com/@syedadnan-55?si=7852k__mXv7P-7Y3";
 var TIKTOK_LINK="https://www.tiktok.com/@hussain.05aa";
 function toast(m){var t=document.getElementById("toast");if(!t)return;t.innerText=m;t.style.display="block";setTimeout(function(){t.style.display="none"},2500)}
-function shareApp(){var txt="Fix Blurry TikTok Videos | 1080p 60FPS | FREE";if(navigator.share)navigator.share({title:"PixelPure PRO",text:txt,url:APP_LINK}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(txt+"\n"+APP_LINK).then(function(){toast("Link Copied!")})}
-function shareWhatsApp(){window.open("https://wa.me/?text="+encodeURIComponent("Fix Blurry TikTok Videos "+APP_LINK),"_blank")}
+function shareApp(){if(navigator.share)navigator.share({title:"PixelPure PRO",url:APP_LINK}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(APP_LINK).then(function(){toast("Link Copied!")})}
+function shareWhatsApp(){window.open("https://wa.me/?text="+encodeURIComponent(APP_LINK),"_blank")}
 function shareTikTok(){if(navigator.clipboard)navigator.clipboard.writeText(APP_LINK);window.open("https://www.tiktok.com/","_blank")}
 function copyAppLink(){if(navigator.clipboard)navigator.clipboard.writeText(APP_LINK).then(function(){toast("Link Copied!")})}
-function isAppInstalled(){try{if(window.matchMedia('(display-mode: standalone)').matches)return true;if(navigator.standalone===true)return true;if(localStorage.getItem("pp_installed")=="1")return true}catch(e){}return false}
-function hideInstallUI(){["installBar","homeInstallBtn","quickInstallBtn","installBtn"].forEach(function(id){var el=document.getElementById(id);if(el)el.style.display="none"})}
-function checkInstalled(){if(isAppInstalled()){hideInstallUI();return}try{if(navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(function(a){if(a&&a.length){localStorage.setItem("pp_installed","1");hideInstallUI()}}).catch(function(){})}catch(e){}}
-function installApp(){if(isAppInstalled()){hideInstallUI();toast("App Already Installed");return}if(window.deferredPrompt){window.deferredPrompt.prompt();window.deferredPrompt.userChoice.then(function(r){if(r.outcome==='accepted'){localStorage.setItem("pp_installed","1");hideInstallUI()}window.deferredPrompt=null})}else openM('installM')}
+function isStandalone(){try{if(window.matchMedia('(display-mode: standalone)').matches)return true;if(navigator.standalone===true)return true}catch(e){}return false}
+function hideInstallUI(){["installBar","homeInstallBtn","quickInstallBtn"].forEach(function(id){var el=document.getElementById(id);if(el)el.style.display="none"})}
+function showInstallUI(){["installBar","homeInstallBtn","quickInstallBtn"].forEach(function(id){var el=document.getElementById(id);if(el)el.style.display=""})}
+function checkInstalled(){
+  try{localStorage.removeItem("pp_installed")}catch(e){}
+  if(isStandalone()){hideInstallUI();return}
+  showInstallUI();
+  try{
+    if(navigator.getInstalledRelatedApps){
+      navigator.getInstalledRelatedApps().then(function(a){
+        if(a&&a.length)hideInstallUI();else showInstallUI();
+      }).catch(function(){showInstallUI()});
+    }
+  }catch(e){showInstallUI()}
+}
+function installApp(){if(isStandalone()){hideInstallUI();toast("App Already Installed");return}if(window.deferredPrompt){window.deferredPrompt.prompt();window.deferredPrompt.userChoice.then(function(r){if(r.outcome==='accepted')hideInstallUI();window.deferredPrompt=null})}else openM('installM')}
 function saveLogin(name,email){try{localStorage.setItem("pp_logged_in","1");if(name)localStorage.setItem("n",name);if(email)localStorage.setItem("pp_email",email);var sb=document.getElementById("sBtn");if(sb&&name)sb.innerText="Hi, "+name}catch(e){}}
 function restoreLogin(){try{if(localStorage.getItem("pp_logged_in")=="1"){var nm=localStorage.getItem("n")||"";var sb=document.getElementById("sBtn");if(sb&&nm)sb.innerText="Hi, "+nm}}catch(e){}}
 function showPage(id,btn){document.querySelectorAll(".page").forEach(function(p){p.classList.remove("active")});document.getElementById(id).classList.add("active");document.querySelectorAll(".bot button").forEach(function(b){b.classList.remove("active")});if(btn)btn.classList.add("active");window.scrollTo(0,0)}
 function openM(i){document.getElementById(i).style.display="flex"}function closeM(i){document.getElementById(i).style.display="none"}
-function pick(inp){var file=inp.files[0];if(!file)return;f=file;window.selFile=file;origUrl=URL.createObjectURL(file);var v=document.getElementById("pv");v.src=origUrl;v.style.display="block";document.getElementById("fn").innerText="Selected: "+file.name;v.onloadedmetadata=function(){var d=v.duration||0;document.getElementById("vi").innerText=file.name+" | "+(file.size/1024/1024).toFixed(2)+" MB | "+v.videoWidth+"x"+v.videoHeight+" | "+d.toFixed(1)+"s | Output size: Automatic"}}
+function pick(inp){var file=inp.files[0];if(!file)return;f=file;window.selFile=file;origUrl=URL.createObjectURL(file);var v=document.getElementById("pv");v.src=origUrl;v.style.display="block";document.getElementById("clearUp").style.display="flex";document.getElementById("fn").innerText="Selected: "+file.name;v.onloadedmetadata=function(){var d=v.duration||0;document.getElementById("vi").innerText=file.name+" | "+(file.size/1024/1024).toFixed(2)+" MB | "+v.videoWidth+"x"+v.videoHeight+" | "+d.toFixed(1)+"s | Output size: Automatic"}}
+function clearVideo(){
+  f=null;window.selFile=null;window.dlUrl=null;window.videoUrl=null;window.bypass=false;lastUrl="";
+  var inp=document.getElementById("file");if(inp)inp.value="";
+  ["pv","rv"].forEach(function(id){var v=document.getElementById(id);if(v){try{v.pause()}catch(e){}v.removeAttribute("src");v.load();v.style.display="none"}});
+  if(origUrl){try{URL.revokeObjectURL(origUrl)}catch(e){}origUrl=""}
+  document.getElementById("rs").style.display="none";
+  document.getElementById("progBox").style.display="none";
+  document.getElementById("pb").style.display="none";
+  document.getElementById("clearUp").style.display="none";
+  document.getElementById("fn").innerText="Drop Your Video Here";
+  document.getElementById("vi").innerText="No video selected yet.";
+  setPct(0,'Uploading to server...');
+  document.getElementById("fl").style.width="0%";
+  document.getElementById("pc").innerText="0%";
+  toast("Video Removed");
+  window.scrollTo(0,0);
+}
 function selectQ(m,btn){if(m!="1080p"){openM('premiumM');return}selQ=m;document.querySelectorAll(".oneRow button").forEach(function(a){a.classList.remove("on")});btn.classList.add("on");q="HD 1080p 60FPS";update()}
 function selectEngine(e,btn){engine=e;document.querySelectorAll(".seg button").forEach(function(a){a.classList.remove("on")});btn.classList.add("on");update()}
 function update(){document.getElementById("modeLabel").innerText="Selected: "+q+" | "+engine+" Engine - FREE";document.getElementById("ob").innerText="OPTIMIZE VIDEO - "+q;document.getElementById("qualityBadge").innerText=q+" - FREE";restoreLogin()}
@@ -166,9 +196,14 @@ function opt(){
 }
 function downloadVideo(){
   if(!window.dlUrl){toast("Please optimize a video first");return}
+  var stamp=Date.now();
+  var href=window.dlUrl;
+  if(href.indexOf("fl_attachment:pixelpure-optimized")>-1){
+    href=href.replace("fl_attachment:pixelpure-optimized","fl_attachment:pixelpure-"+stamp);
+  }
   var a=document.createElement("a");
-  a.href=window.dlUrl;
-  if(window.bypass)a.download="pixelpure-bypass.mp4";
+  a.href=href;
+  if(window.bypass)a.download="pixelpure-bypass-"+stamp+".mp4";
   document.body.appendChild(a);a.click();a.remove();
   toast("Download Started!");
 }
@@ -184,11 +219,11 @@ function logoutUser(){["pp_logged_in","n","pp_email"].forEach(function(k){localS
 window.addEventListener('load',function(){restoreLogin();update();checkInstalled()});
 </script>
 
-<div class="top"><div class="topLeft"><img src="logo.jpg?v=182" style="width:32px;height:32px;border-radius:9px"><div><b>PIXEL<i>PURE</i></b><small>PRO</small></div></div><div style="display:flex;gap:6px"><button onclick="shareApp()" style="background:#66BB6A;color:#fff">SHARE</button><button id="sBtn" onclick="openM('signM')">SIGN IN</button></div></div>
+<div class="top"><div class="topLeft"><img src="logo.jpg?v=183" style="width:32px;height:32px;border-radius:9px"><div><b>PIXEL<i>PURE</i></b><small>PRO</small></div></div><div style="display:flex;gap:6px"><button onclick="shareApp()" style="background:#66BB6A;color:#fff">SHARE</button><button id="sBtn" onclick="openM('signM')">SIGN IN</button></div></div>
 <div class="installBar" id="installBar"><div><b>Install PixelPure App</b><br><small>Fast + Full Screen</small></div><button id="installBtn" onclick="installApp()">INSTALL</button></div>
 
 <div class="page active" id="p-home">
-<div class="heroPrem"><img src="logo.jpg?v=182" style="width:72px;height:72px;border-radius:20px"><span style="display:block;margin-top:10px;font-size:10px;letter-spacing:2px;color:#A5D6A7">FREE FOR ALL</span>
+<div class="heroPrem"><img src="logo.jpg?v=183" style="width:72px;height:72px;border-radius:20px"><span style="display:block;margin-top:10px;font-size:10px;letter-spacing:2px;color:#A5D6A7">FREE FOR ALL</span>
 <h1>Create in<br><span style="color:#81C784">Ultra Quality.</span><br>Upload in 1080p 60FPS.</h1>
 <p>Real Server Optimize. 1080p 60FPS is completely free.</p>
 <div class="heroBtn"><button onclick="showPage('p-optimizer',document.querySelectorAll('.bot button')[2])" style="background:#fff">UPLOAD VIDEO</button><button onclick="showPage('p-optimizer',document.querySelectorAll('.bot button')[2])" style="background:linear-gradient(135deg,#2E7D32,#66BB6A);color:#fff">FREE - START NOW</button></div>
@@ -214,7 +249,7 @@ window.addEventListener('load',function(){restoreLogin();update();checkInstalled
 <div id="ppHead"><h1>TIKTOK OPTIMIZER.</h1><p>Bypass TikTok compression. Upload full quality</p><div id="ppHdr"><span>HDR 10</span> Dolby Vision SUPPORTED</div></div>
 <div id="ppEngine"><small>PIXELPURE ENGINE</small><h2>BYPASS TIKTOK COMPRESSION</h2></div>
 
-<div class="card"><p class="lbl">01 - UPLOAD</p><h3 style="font-size:16px;margin-top:4px">Upload Your Video</h3>
+<div class="card"><button class="clearX" id="clearUp" onclick="clearVideo()" style="display:none">✕</button><p class="lbl">01 - UPLOAD</p><h3 style="font-size:16px;margin-top:4px">Upload Your Video</h3>
 <div class="up" onclick="document.getElementById('file').click()"><h3 id="fn">Drop Your Video Here</h3><p style="font-size:11px;margin-top:4px">MP4 / MOV / H.264 / H.265 with audio</p></div>
 <input type="file" id="file" accept="video/*" onchange="pick(this)" style="display:none">
 <video id="pv" controls playsinline></video><p id="vi" style="font-size:11px">No video selected yet.</p></div>
@@ -236,7 +271,7 @@ window.addEventListener('load',function(){restoreLogin();update();checkInstalled
 
 <div id="progBox"><div id="bigPct">0%</div><div id="progTxt">Uploading to server...</div><div id="progBar"><div id="progFill"></div></div><div id="engTxt">PIXELPURE ENGINE V2 - CLOUD</div><div id="termBox2"></div></div>
 
-<div class="res" id="rs"><h3>100%</h3><p id="ri">Optimization complete</p>
+<div class="res" id="rs"><button class="clearX" onclick="clearVideo()">✕</button><h3>100%</h3><p id="ri">Optimization complete</p>
 <video id="rv" controls playsinline style="display:none"></video>
 <div id="doneTxt">DONE - CLICK DOWNLOAD</div><div id="termBox"></div>
 <button id="autoPost" onclick="uploadTik()">AUTO POST<br><small style="font-size:10px">(HIGHLY RECOMMENDED)</small></button>
@@ -275,7 +310,7 @@ window.addEventListener('load',function(){restoreLogin();update();checkInstalled
 <div class="chatPop" id="chatPop"><button class="chatPopClose" onclick="closePop()">X</button><div class="chatPopBox"><h3 id="popQ"></h3><p id="popA"></p></div></div>
 
 <div class="modal" id="chatM" onclick="if(event.target===this)closeM('chatM')"><div class="chatWin">
-<div class="chatHead"><div style="display:flex;gap:9px;align-items:center"><img src="logo.jpg?v=182" style="width:30px;height:30px;border-radius:9px"><div><b style="font-size:13px">PixelPure Support</b><br><small style="color:#A5D6A7">Online</small></div></div><button onclick="closeM('chatM')" style="background:#000;color:#fff;width:30px;height:30px;border-radius:50%">X</button></div>
+<div class="chatHead"><div style="display:flex;gap:9px;align-items:center"><img src="logo.jpg?v=183" style="width:30px;height:30px;border-radius:9px"><div><b style="font-size:13px">PixelPure Support</b><br><small style="color:#A5D6A7">Online</small></div></div><button onclick="closeM('chatM')" style="background:#000;color:#fff;width:30px;height:30px;border-radius:50%">X</button></div>
 <div class="chatBody"><div class="msg botMsg">Hi! Welcome to PixelPure PRO. 1080p 60FPS is completely free. Tap any question.</div><div id="qList"></div></div>
 <div style="padding:8px"><a href="mailto:Syedadnangardezi1@outlook.com" class="chatHelpBtn">Still Need Help? Syedadnangardezi1@outlook.com</a></div>
 </div></div>
@@ -317,8 +352,8 @@ var QA=[
 var ql=document.getElementById('qList');
 QA.forEach(function(x){var b=document.createElement('button');b.className='qBtn';b.innerText=x[0];b.onclick=function(){askChat(x[0],x[1])};ql.appendChild(b)});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
-window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();if(isAppInstalled()){hideInstallUI();return}window.deferredPrompt=e});
-window.addEventListener('appinstalled',function(){localStorage.setItem("pp_installed","1");hideInstallUI();toast("App Installed!")});
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();if(isStandalone()){hideInstallUI();return}window.deferredPrompt=e;showInstallUI()});
+window.addEventListener('appinstalled',function(){hideInstallUI();toast("App Installed!")});
 checkInstalled();
 </script>
 </body></html>
