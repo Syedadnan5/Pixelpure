@@ -1,4 +1,4 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PixelPure PRO</title><link rel="manifest" href="manifest.json?v=181"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PixelPure PRO"><link rel="apple-touch-icon" href="logo.jpg?v=181"><link rel="icon" href="logo.jpg?v=181"><script src="https://accounts.google.com/gsi/client" async defer></script><style>
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PixelPure PRO</title><link rel="manifest" href="manifest.json?v=182"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PixelPure PRO"><link rel="apple-touch-icon" href="logo.jpg?v=182"><link rel="icon" href="logo.jpg?v=182"><script src="https://accounts.google.com/gsi/client" async defer></script><style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Inter,Arial,sans-serif;font-weight:750;-webkit-tap-highlight-color:transparent}
 body{background:radial-gradient(600px 300px at 50% -50px,rgba(102,187,106,.18),transparent),#050505;color:#fff;padding-bottom:104px}
 h1,h2,h3,b,button{font-weight:900}p,small,.sub{font-weight:700}
@@ -79,7 +79,7 @@ input,select{width:100%;padding:11px;border-radius:12px;border:1px solid rgba(25
 .switch input:checked + .slider:before{transform:translateX(24px)}
 </style></head><body>
 <script>
-var f=null,q="HD 1080p 60FPS",selQ="1080p",engine="Original",tot=0,lastUrl="",origUrl="",bitrate=13;
+var f=null,q="HD 1080p 60FPS",selQ="1080p",engine="Original",tot=0,lastUrl="",origUrl="";
 var GOOGLE_CLIENT_ID="256938159093-tq1tpgh28ogk4418om9q146jklhsttg6.apps.googleusercontent.com";
 var APP_LINK="https://syedadnan5.github.io/Pixelpure/";
 var DISCORD_LINK="https://discord.gg/P2SgdUkvz";
@@ -98,12 +98,12 @@ function saveLogin(name,email){try{localStorage.setItem("pp_logged_in","1");if(n
 function restoreLogin(){try{if(localStorage.getItem("pp_logged_in")=="1"){var nm=localStorage.getItem("n")||"";var sb=document.getElementById("sBtn");if(sb&&nm)sb.innerText="Hi, "+nm}}catch(e){}}
 function showPage(id,btn){document.querySelectorAll(".page").forEach(function(p){p.classList.remove("active")});document.getElementById(id).classList.add("active");document.querySelectorAll(".bot button").forEach(function(b){b.classList.remove("active")});if(btn)btn.classList.add("active");window.scrollTo(0,0)}
 function openM(i){document.getElementById(i).style.display="flex"}function closeM(i){document.getElementById(i).style.display="none"}
-function pick(inp){var file=inp.files[0];if(!file)return;f=file;window.selFile=file;origUrl=URL.createObjectURL(file);var v=document.getElementById("pv");v.src=origUrl;v.style.display="block";document.getElementById("fn").innerText="Selected: "+file.name;v.onloadedmetadata=function(){var d=v.duration||0;document.getElementById("vi").innerText=file.name+" | "+(file.size/1024/1024).toFixed(2)+" MB | "+v.videoWidth+"x"+v.videoHeight+" | "+d.toFixed(1)+"s | Optimized size: up to "+(d*13.128/8).toFixed(1)+" MB"}}
+function pick(inp){var file=inp.files[0];if(!file)return;f=file;window.selFile=file;origUrl=URL.createObjectURL(file);var v=document.getElementById("pv");v.src=origUrl;v.style.display="block";document.getElementById("fn").innerText="Selected: "+file.name;v.onloadedmetadata=function(){var d=v.duration||0;document.getElementById("vi").innerText=file.name+" | "+(file.size/1024/1024).toFixed(2)+" MB | "+v.videoWidth+"x"+v.videoHeight+" | "+d.toFixed(1)+"s | Output size: Automatic"}}
 function selectQ(m,btn){if(m!="1080p"){openM('premiumM');return}selQ=m;document.querySelectorAll(".oneRow button").forEach(function(a){a.classList.remove("on")});btn.classList.add("on");q="HD 1080p 60FPS";update()}
 function selectEngine(e,btn){engine=e;document.querySelectorAll(".seg button").forEach(function(a){a.classList.remove("on")});btn.classList.add("on");update()}
 function update(){document.getElementById("modeLabel").innerText="Selected: "+q+" | "+engine+" Engine - FREE";document.getElementById("ob").innerText="OPTIMIZE VIDEO - "+q;document.getElementById("qualityBadge").innerText=q+" - FREE";restoreLogin()}
 function setPct(p,txt){document.getElementById('bigPct').innerText=p+'%';document.getElementById('progFill').style.width=p+'%';if(txt)document.getElementById('progTxt').innerText=txt}
-function logLines(extra){var name=window.selFile?window.selFile.name:'video.mp4',mb=window.selFile?(window.selFile.size/1024/1024).toFixed(1):'0';var on=document.getElementById('cloudCompress').checked;var html='&gt; PixelPure - Server Optimize<br>&gt; File: '+name+' ('+mb+' MB)<br>&gt; Tier: Free<br>&gt; Engine: '+engine+' - FREE<br>&gt; Quality: '+q+'<br>&gt; Cloudinary compression: '+(on?'ON':'OFF - Bypass')+'<br>&gt; Connecting to the optimizer...<br>&gt; Compressing with Cloudinary...<br><span class="y">&gt; Encoding can take a while if the server is busy.</span>'+(extra||'');document.getElementById('termBox2').innerHTML=html;document.getElementById('termBox').innerHTML=html}
+function logLines(extra){var name=window.selFile?window.selFile.name:'video.mp4',mb=window.selFile?(window.selFile.size/1024/1024).toFixed(1):'0';var on=document.getElementById('cloudCompress').checked;var html='&gt; PixelPure - Server Optimize<br>&gt; File: '+name+' ('+mb+' MB)<br>&gt; Tier: Free<br>&gt; Engine: '+engine+' - FREE<br>&gt; Quality: '+q+'<br>&gt; Cloudinary compression: '+(on?'ON':'OFF - Bypass')+'<br>&gt; Output size: Automatic<br>&gt; Connecting to the optimizer...<br>&gt; Compressing with Cloudinary...<br><span class="y">&gt; Encoding can take a while if the server is busy.</span>'+(extra||'');document.getElementById('termBox2').innerHTML=html;document.getElementById('termBox').innerHTML=html}
 function opt(){
   var inp=document.getElementById("file"),picked=(inp.files&&inp.files[0])||window.selFile||f;
   if(!picked){toast("Please select a video first");return}
@@ -129,7 +129,7 @@ function opt(){
   setPct(0,'Uploading to server...');
   document.getElementById("pb").style.display="block";
   var fpsV=60,w=1080,h=1920;
-  var trans="w_"+w+",h_"+h+",c_fill,fps_"+fpsV+",vc_h264,br_13m,ac_aac,f_mp4/";
+  var trans="w_"+w+",h_"+h+",c_fill,fps_"+fpsV+",vc_h264,q_auto:best,ac_aac,f_mp4/";
   var fd=new FormData();fd.append("file",picked);fd.append("upload_preset","pixelpure_unsigned");fd.append("resource_type","video");
   var xhr=new XMLHttpRequest();
   xhr.open("POST","https://api.cloudinary.com/v1_1/qk80wnvp/video/upload",true);
@@ -150,7 +150,7 @@ function opt(){
         tot++;document.getElementById("tot").innerText=tot;
         var rs=document.getElementById("rs");rs.style.display="block";
         document.querySelector('#rs h3').innerText='100%';
-        document.getElementById('ri').innerText='Optimization complete. '+w+'x'+h+' - '+fpsV+' FPS - H.264';
+        document.getElementById('ri').innerText='Optimization complete. '+w+'x'+h+' - '+fpsV+' FPS - H.264 - Size Automatic';
         logLines('<br>&gt; Optimizing...<br>&gt; Output: pixelpure-optimized.mp4<br>(ready - click Download)');
         var rv=document.getElementById("rv");rv.src=url;rv.style.display="block";
         window.dlUrl=dlUrl;window.videoUrl=url;
@@ -184,11 +184,11 @@ function logoutUser(){["pp_logged_in","n","pp_email"].forEach(function(k){localS
 window.addEventListener('load',function(){restoreLogin();update();checkInstalled()});
 </script>
 
-<div class="top"><div class="topLeft"><img src="logo.jpg?v=181" style="width:32px;height:32px;border-radius:9px"><div><b>PIXEL<i>PURE</i></b><small>PRO</small></div></div><div style="display:flex;gap:6px"><button onclick="shareApp()" style="background:#66BB6A;color:#fff">SHARE</button><button id="sBtn" onclick="openM('signM')">SIGN IN</button></div></div>
+<div class="top"><div class="topLeft"><img src="logo.jpg?v=182" style="width:32px;height:32px;border-radius:9px"><div><b>PIXEL<i>PURE</i></b><small>PRO</small></div></div><div style="display:flex;gap:6px"><button onclick="shareApp()" style="background:#66BB6A;color:#fff">SHARE</button><button id="sBtn" onclick="openM('signM')">SIGN IN</button></div></div>
 <div class="installBar" id="installBar"><div><b>Install PixelPure App</b><br><small>Fast + Full Screen</small></div><button id="installBtn" onclick="installApp()">INSTALL</button></div>
 
 <div class="page active" id="p-home">
-<div class="heroPrem"><img src="logo.jpg?v=181" style="width:72px;height:72px;border-radius:20px"><span style="display:block;margin-top:10px;font-size:10px;letter-spacing:2px;color:#A5D6A7">FREE FOR ALL</span>
+<div class="heroPrem"><img src="logo.jpg?v=182" style="width:72px;height:72px;border-radius:20px"><span style="display:block;margin-top:10px;font-size:10px;letter-spacing:2px;color:#A5D6A7">FREE FOR ALL</span>
 <h1>Create in<br><span style="color:#81C784">Ultra Quality.</span><br>Upload in 1080p 60FPS.</h1>
 <p>Real Server Optimize. 1080p 60FPS is completely free.</p>
 <div class="heroBtn"><button onclick="showPage('p-optimizer',document.querySelectorAll('.bot button')[2])" style="background:#fff">UPLOAD VIDEO</button><button onclick="showPage('p-optimizer',document.querySelectorAll('.bot button')[2])" style="background:linear-gradient(135deg,#2E7D32,#66BB6A);color:#fff">FREE - START NOW</button></div>
@@ -225,10 +225,10 @@ window.addEventListener('load',function(){restoreLogin();update();checkInstalled
 <div class="oneRow"><button class="on" onclick="selectQ('1080p',this)">1080p<br><small>60 FPS - FREE</small></button><button onclick="selectQ('1080p120',this)">🔒 1080p<br><small>120 FPS - PREMIUM</small></button><button onclick="selectQ('4k',this)">🔒 4K<br><small>60 FPS - PREMIUM</small></button><button onclick="selectQ('4k120',this)">🔒 4K<br><small>120 FPS - PREMIUM</small></button></div>
 <div class="fixRow"><div><b style="font-size:13px">Cloudinary compression (optional)</b><p style="font-size:11px;line-height:1.6;margin-top:4px">ON: If quality is low, your video will be genuinely optimized to 1080x1920, 60 FPS.<br>OFF: If your video is already 1080p 60 FPS, it will bypass unchanged.</p></div>
 <label class="switch"><input type="checkbox" id="cloudCompress" checked><span class="slider"></span></label></div>
-<p style="font-size:12px;text-align:center;color:#A5D6A7!important">Our recommended bitrate is 10-30 MBPS</p>
+<p style="font-size:12px;text-align:center;color:#A5D6A7!important">Output size is automatic. Cloudinary decides it from your video.</p>
 <p class="lbl" style="margin-top:10px">ENGINE - FREE FOR ALL</p>
 <div class="seg"><button class="on" onclick="selectEngine('Original',this)">PixelPure Engine<br><small>(ORIGINAL) - FREE</small></button><button onclick="selectEngine('FFmpeg',this)">PixelPure Engine<br><small>(WITH FFMPEG) - FREE</small></button></div>
-<p style="font-size:11px;line-height:1.6">With compression ON, your video goes to the server and is genuinely rebuilt. A 20 second video will be maximum 35 MB. Internet is required and it will take time.</p></div>
+<p style="font-size:11px;line-height:1.6">With compression ON, your video goes to the server and is genuinely rebuilt at 1080x1920, 60 FPS, H.264. Size will be automatic. Internet is required and it will take time.</p></div>
 
 <div class="card"><p class="lbl">03 - OPTIMIZE - REAL</p>
 <button id="ob" class="btnMain green" onclick="opt()">OPTIMIZE VIDEO - HD 1080p 60FPS</button>
@@ -251,7 +251,7 @@ window.addEventListener('load',function(){restoreLogin();update();checkInstalled
 </div>
 
 <div class="page" id="p-how"><div class="card"><h1 style="font-size:22px">HOW TO USE</h1></div>
-<div class="howStep"><h3>STEP 01</h3><p>Save your video from CapCut or VN. Use 1080x1920, 60FPS, High Bitrate.</p></div>
+<div class="howStep"><h3>STEP 01</h3><p>Save your video from CapCut or VN. Use 1080x1920, 60FPS.</p></div>
 <div class="howStep"><h3>STEP 02</h3><p>Upload it in TIKTOK OPTIMIZER. If quality is low, keep Cloudinary compression ON. If your video is already 1080p 60 FPS, turn it OFF for bypass.</p></div>
 <div class="howStep"><h3>STEP 03</h3><p>Tap OPTIMIZE. With compression ON, your video goes to the server. Do not close the page.</p></div>
 <div class="howStep"><h3>STEP 04</h3><p>At 100%, tap DOWNLOAD, then upload from tiktok.com/upload.</p></div>
@@ -275,7 +275,7 @@ window.addEventListener('load',function(){restoreLogin();update();checkInstalled
 <div class="chatPop" id="chatPop"><button class="chatPopClose" onclick="closePop()">X</button><div class="chatPopBox"><h3 id="popQ"></h3><p id="popA"></p></div></div>
 
 <div class="modal" id="chatM" onclick="if(event.target===this)closeM('chatM')"><div class="chatWin">
-<div class="chatHead"><div style="display:flex;gap:9px;align-items:center"><img src="logo.jpg?v=181" style="width:30px;height:30px;border-radius:9px"><div><b style="font-size:13px">PixelPure Support</b><br><small style="color:#A5D6A7">Online</small></div></div><button onclick="closeM('chatM')" style="background:#000;color:#fff;width:30px;height:30px;border-radius:50%">X</button></div>
+<div class="chatHead"><div style="display:flex;gap:9px;align-items:center"><img src="logo.jpg?v=182" style="width:30px;height:30px;border-radius:9px"><div><b style="font-size:13px">PixelPure Support</b><br><small style="color:#A5D6A7">Online</small></div></div><button onclick="closeM('chatM')" style="background:#000;color:#fff;width:30px;height:30px;border-radius:50%">X</button></div>
 <div class="chatBody"><div class="msg botMsg">Hi! Welcome to PixelPure PRO. 1080p 60FPS is completely free. Tap any question.</div><div id="qList"></div></div>
 <div style="padding:8px"><a href="mailto:Syedadnangardezi1@outlook.com" class="chatHelpBtn">Still Need Help? Syedadnangardezi1@outlook.com</a></div>
 </div></div>
@@ -306,7 +306,7 @@ var QA=[
 ["Why is my video still blurry?","Uploading from the TikTok app, adding a filter, or slow internet can lower quality. Use TikTok Web Studio."],
 ["How long does it take?","It depends on video size and internet speed. Do not close the page."],
 ["Upload is stuck. What should I do?","Use WiFi and do not close the page."],
-["What are the best settings?","1080x1920, 60FPS. Export from CapCut at High Bitrate. Our recommended bitrate is 10-30 MBPS."],
+["What are the best settings?","1080x1920, 60FPS. Output size is automatic, Cloudinary decides it from your video."],
 ["Download is not working. What should I do?","Use Chrome and allow downloads."],
 ["How do I install the app?","Tap INSTALL. After installing, the button will disappear by itself."],
 ["Why is the install button not showing?","The app is already installed. Open it from your Home Screen."],
