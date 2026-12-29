@@ -80,7 +80,7 @@ var DISCORD_LINK="https://discord.gg/P2SgdUkvz";
 var YOUTUBE_LINK="https://youtube.com/@syedadnan-55?si=7852k__mXv7P-7Y3";
 var TIKTOK_LINK="https://www.tiktok.com/@hussain.05aa";
 function toast(m){var t=document.getElementById("toast");if(!t)return;t.innerText=m;t.style.display="block";setTimeout(function(){t.style.display="none"},2500)}
-function shareApp(){var txt="Fix Blurry TikTok Videos | 4K 120FPS | FREE\n"+APP_LINK;if(navigator.share)navigator.share({title:"PixelPure PRO",text:txt,url:APP_LINK}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){toast("Link Copied!")})}
+function shareApp(){var txt="Fix Blurry TikTok Videos | 4K 120FPS | FREE";if(navigator.share)navigator.share({title:"PixelPure PRO",text:txt,url:APP_LINK}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(txt+"\n"+APP_LINK).then(function(){toast("Link Copied!")})}
 function shareWhatsApp(){window.open("https://wa.me/?text="+encodeURIComponent("Fix Blurry TikTok Videos "+APP_LINK),"_blank")}
 function shareTikTok(){if(navigator.clipboard)navigator.clipboard.writeText(APP_LINK);window.open("https://www.tiktok.com/","_blank")}
 function copyAppLink(){if(navigator.clipboard)navigator.clipboard.writeText(APP_LINK).then(function(){toast("Link Copied!")})}
